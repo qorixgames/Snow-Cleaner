@@ -1,0 +1,2703 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Снегоуборка во Дворе</title><style>*{box-sizing:border-box;margin:0;padding:0}#app,body,html{width:100%;height:100%;overflow:hidden;background:#050a18;color:#eef3f9;font-family:system-ui,'Segoe UI',sans-serif;user-select:none}canvas{display:block}.hidden{display:none!important}#menu{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:48px 64px;background:radial-gradient(ellipse at 30% 40%,rgba(58,90,180,.25),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(120,60,180,.18),transparent 55%),linear-gradient(105deg,rgba(9,17,32,.55),rgba(9,17,32,.2) 50%,rgba(9,17,32,.05))}.menu-brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}.menu-season{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(253,230,138,.92);font-weight:700;padding:6px 14px;border:1px solid rgba(253,230,138,.3);border-radius:999px;backdrop-filter:blur(10px);background:rgba(253,230,138,.06)}.menu-title{font-size:clamp(52px,7.5vw,88px);font-weight:900;line-height:.95;color:#f8fafc;text-shadow:0 4px 30px rgba(0,0,0,.7),0 0 80px rgba(120,180,255,.25);letter-spacing:-.02em}.menu-title span{background:linear-gradient(135deg,#fcd34d 0,#f59e0b 50%,#fbbf24 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.menu-desc{max-width:520px;margin-top:22px;font-size:15px;line-height:1.65;color:rgba(226,232,240,.92);text-shadow:0 2px 10px rgba(0,0,0,.5)}.menu-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}.btn{cursor:pointer;padding:14px 28px;border-radius:12px;border:1px solid rgba(203,213,225,.25);font-size:15px;font-weight:700;transition:all .25s cubic-bezier(.4,0,.2,1);background:rgba(12,21,38,.55);color:#f1f5f9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}.btn:hover:not(:disabled){background:rgba(30,41,59,.7);border-color:rgba(245,158,11,.6);transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,.2),inset 0 1px 0 rgba(255,255,255,.12)}.btn-primary{background:linear-gradient(135deg,#f59e0b 0,#fbbf24 100%);border-color:#fbbf24;color:#020617;font-size:17px;padding:17px 36px;box-shadow:0 10px 35px rgba(245,158,11,.4),inset 0 1px 0 rgba(255,255,255,.3)}.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#fbbf24 0,#fcd34d 100%);border-color:#fcd34d;box-shadow:0 14px 45px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,255,255,.4)}.btn-danger{background:linear-gradient(135deg,#dc2626 0,#ef4444 100%);border-color:#ef4444;color:#fff}.btn-danger:hover:not(:disabled){background:linear-gradient(135deg,#ef4444 0,#f87171 100%);border-color:#f87171;box-shadow:0 8px 30px rgba(220,38,38,.4)}.btn:disabled{opacity:.4;cursor:not-allowed}.menu-footer{font-size:12px;color:rgba(148,163,184,.7);max-width:460px;padding:10px 16px;border-radius:10px;background:rgba(10,18,32,.4);backdrop-filter:blur(8px);border:1px solid rgba(148,163,184,.1)}.menu-best{margin-top:16px;color:rgba(253,230,138,.9);font-size:13px;font-weight:600}.lang-switcher{position:relative;margin-top:20px}.lang-btn{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:10px;background:rgba(12,21,38,.7);border:1px solid rgba(203,213,225,.25);color:#f1f5f9;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(10px);transition:all .2s}.lang-btn:hover{background:rgba(30,41,59,.8);border-color:rgba(245,158,11,.5)}.lang-dropdown{position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:rgba(17,28,48,.98);border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:8px;max-height:320px;overflow-y:auto;backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;z-index:200}.lang-dropdown.open{display:block}.lang-option{padding:8px 12px;border-radius:6px;cursor:pointer;font-size:13px;transition:background .15s;display:flex;justify-content:space-between;align-items:center}.lang-option:hover{background:rgba(245,158,11,.15)}.lang-option.active{background:rgba(245,158,11,.25);font-weight:700;color:#fcd34d}.lang-code{font-size:11px;opacity:.7;font-weight:600;margin-left:8px}#loading{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(9,17,32,.85),rgba(5,10,24,.98));backdrop-filter:blur(8px);transition:opacity .6s}#loading.fade-out{opacity:0;pointer-events:none}.loading-icon{font-size:64px;margin-bottom:24px;animation:float 2s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.loading-title{font-size:28px;font-weight:800;color:#f8fafc;margin-bottom:10px;text-shadow:0 0 30px rgba(245,158,11,.4)}.loading-sub{font-size:14px;color:#cbd5e1;margin-bottom:30px;min-height:20px;transition:opacity .3s}.loading-bar{width:320px;height:4px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;position:relative}.loading-fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#fbbf24,#fcd34d);border-radius:999px;transition:width .3s;box-shadow:0 0 12px rgba(245,158,11,.6)}#hud{position:fixed;inset:0;pointer-events:none;z-index:10}.hud-top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px}.hud-card{background:rgba(12,21,38,.72);border:1px solid rgba(203,213,225,.18);border-radius:10px;padding:10px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.3)}.hud-stat{display:flex;flex-direction:column;gap:2px}.hud-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:700}.hud-value{font-size:20px;font-weight:800;color:#f8fafc;font-variant-numeric:tabular-nums}.hud-value.cash{color:#fcd34d}.hud-gauges{position:absolute;left:16px;top:110px;display:flex;gap:10px}.gauge{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(12,21,38,.72);border:1px solid rgba(203,213,225,.18);border-radius:10px;padding:10px 8px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.gauge-bar{width:16px;height:160px;background:#0f172a;border:1px solid rgba(100,116,139,.4);border-radius:3px;position:relative;overflow:hidden}.gauge-fill{position:absolute;bottom:0;left:0;right:0;height:100%;transition:height .2s}.gauge-val{font-size:12px;font-weight:700;color:#f8fafc}.gauge-lbl{font-size:9px;font-weight:700;color:#cbd5e1;text-align:center;max-width:60px;line-height:1.2}.hud-top-right{display:flex;flex-direction:column;gap:8px;align-items:flex-end}.hud-row{display:flex;gap:6px;pointer-events:auto}.hud-task{position:absolute;left:16px;bottom:80px;background:rgba(54,14,18,.82);border:1px solid rgba(248,113,113,.45);border-radius:10px;padding:10px 16px;text-align:left;max-width:340px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.hud-task-title{font-size:13px;font-weight:700;color:#fee2e2}.hud-task-hint{font-size:11px;color:rgba(254,202,202,.85);margin-top:3px}.hud-prompt{position:absolute;left:50%;top:60%;transform:translateX(-50%);background:rgba(10,18,32,.88);border:1px solid rgba(251,191,36,.55);border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;color:#fef3c7;display:flex;align-items:center;gap:10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.key{background:#f1f5f9;color:#020617;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:800}.crosshair{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #0f172a;transform:translate(-50%,-50%)}.hud-controls{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(203,213,225,.7);background:rgba(10,18,32,.55);padding:6px 14px;border-radius:8px;border:1px solid rgba(148,163,184,.12);backdrop-filter:blur(8px)}#shop{position:fixed;inset:0;z-index:50;background:rgba(5,10,20,.75);display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:auto;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.shop-card{background:rgba(17,28,48,.95);border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:26px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.7);backdrop-filter:blur(16px);position:relative}.shop-title{font-size:26px;font-weight:800;color:#f8fafc;margin-bottom:6px}.shop-sub{font-size:13px;color:#cbd5e1;margin-bottom:16px}.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shop-item{background:rgba(23,37,62,.85);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}.shop-item:hover{border-color:rgba(245,158,11,.35)}.shop-item-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.shop-item-name{font-size:16px;font-weight:700;color:#f8fafc}.shop-item-lvl{font-size:12px;color:#fcd34d;font-weight:700}.shop-item-desc{font-size:12px;color:#cbd5e1;line-height:1.4}.shop-item-eff{font-size:12px;color:#7dd3fc}.shop-buy{margin-top:auto;padding:8px 12px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#fbbf24);border:none;color:#020617;font-weight:800;font-size:13px;cursor:pointer;transition:all .15s}.shop-buy:hover:not(:disabled){background:linear-gradient(135deg,#fbbf24,#fcd34d);transform:translateY(-1px);box-shadow:0 6px 16px rgba(245,158,11,.35)}.shop-buy:disabled{background:#475569;color:#94a3b8;cursor:not-allowed}.shop-close{position:absolute;top:18px;right:22px;background:0 0;border:none;color:#f1f5f9;font-size:28px;cursor:pointer;opacity:.7;width:36px;height:36px;border-radius:8px;transition:all .2s}.shop-close:hover{opacity:1;background:rgba(255,255,255,.08)}#pause{position:fixed;inset:0;z-index:70;background:rgba(5,10,20,.78);display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.pause-card{background:rgba(17,28,48,.96);border:1px solid rgba(148,163,184,.28);border-radius:16px;padding:34px 40px;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.75);backdrop-filter:blur(16px);text-align:center}.pause-title{font-size:32px;font-weight:900;color:#f8fafc;margin-bottom:6px;text-shadow:0 0 30px rgba(245,158,11,.3)}.pause-sub{font-size:13px;color:#cbd5e1;margin-bottom:24px;line-height:1.5}.pause-buttons{display:flex;flex-direction:column;gap:10px}.pause-buttons .btn{width:100%;padding:14px 20px;font-size:15px;justify-content:center}#settings{position:fixed;inset:0;z-index:75;background:rgba(5,10,20,.78);display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:auto;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.settings-card{background:rgba(17,28,48,.96);border:1px solid rgba(148,163,184,.28);border-radius:16px;padding:30px 36px;max-width:520px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.75);backdrop-filter:blur(16px)}.settings-title{font-size:26px;font-weight:900;color:#f8fafc;margin-bottom:20px;text-align:center}.settings-group{margin-bottom:18px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.settings-label{font-size:14px;font-weight:600;color:#e2e8f0;flex-shrink:0;min-width:180px}.settings-value{font-size:13px;font-weight:700;color:#fcd34d;min-width:50px;text-align:right}.settings-slider{flex:1;max-width:220px;height:6px;-webkit-appearance:none;appearance:none;background:rgba(148,163,184,.2);border-radius:999px;outline:0;cursor:pointer}.settings-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#fbbf24);cursor:pointer;box-shadow:0 2px 8px rgba(245,158,11,.5);border:2px solid #020617}.settings-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#fbbf24);cursor:pointer;box-shadow:0 2px 8px rgba(245,158,11,.5);border:2px solid #020617}.settings-actions{display:flex;justify-content:center;margin-top:20px}.settings-lang-select{padding:8px 12px;border-radius:6px;background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.3);color:#f1f5f9;font-size:13px;cursor:pointer;min-width:180px}#toast{position:fixed;bottom:140px;left:50%;transform:translateX(-50%);background:rgba(12,21,38,.92);border:1px solid rgba(203,213,225,.25);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:#f8fafc;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60;white-space:nowrap;backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.4)}#toast.show{opacity:1}#victory{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.85);display:flex;align-items:center;justify-content:center;pointer-events:auto;backdrop-filter:blur(8px)}.victory-card{background:rgba(17,28,48,.95);border:1px solid rgba(251,191,36,.45);border-radius:14px;padding:34px;text-align:center;max-width:440px;box-shadow:0 30px 80px rgba(0,0,0,.7);backdrop-filter:blur(16px)}.victory-title{font-size:34px;font-weight:800;color:#fcd34d;margin-bottom:10px;text-shadow:0 0 30px rgba(245,158,11,.4)}.victory-sub{font-size:14px;color:#cbd5e1;margin-bottom:20px;line-height:1.5}.victory-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;padding:14px;background:rgba(15,23,42,.6);border-radius:10px}.victory-stat{display:flex;flex-direction:column}.victory-stat-lbl{font-size:10px;text-transform:uppercase;color:#94a3b8;font-weight:700}.victory-stat-val{font-size:18px;font-weight:800;color:#f8fafc}.frost{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,rgba(186,224,255,0) 40%,rgba(168,215,252,.4) 75%,rgba(219,240,255,.8) 100%);box-shadow:inset 0 0 100px rgba(136,200,248,.7);opacity:0;transition:opacity .3s}</style></head><body><div id="app"></div><div id="menu"><div><div class="menu-brand"><span class="menu-season" id="menuSeason">ЗИМА 2026</span></div><h1 class="menu-title" id="menuTitle">Уборка снега<br><span>во дворе</span></h1><p class="menu-desc" id="menuDesc">Полноценная зимняя смена (~1 час): убирай глубокий многослойный снег во дворах, с машин и крыш панельных домов. Грейся у печки. Прогресс сохраняется автоматически.</p><div class="menu-actions"><button class="btn btn-primary" id="btnStart">▶ Начать смену</button><button class="btn" id="btnContinue" disabled="disabled">Продолжить</button></div><div class="menu-best" id="menuBest"></div><div class="lang-switcher"><button class="lang-btn" id="langBtn">🌐<span id="langCurrent">Русский</span>▾</button><div class="lang-dropdown" id="langDropdown"></div></div></div><div class="menu-footer" id="menuFooter">WASD — ходить · Shift — бег · Space — прыжок · ЛКМ — махать лопатой · E — взаимодействие · U — магазин · ESC — пауза</div></div><div id="loading" class="hidden"><div class="loading-icon">🌨️</div><div class="loading-title" id="loadTitle">Выходим на смену...</div><div class="loading-sub" id="loadSub">Проверяем инвентарь</div><div class="loading-bar"><div class="loading-fill" id="loadFill"></div></div></div><div id="hud" class="hidden"><div class="hud-top"><div class="hud-card" style="text-align:center"><div style="font-size:13px;font-weight:700;color:#f8fafc"><span id="hudCityLabel">Город:</span><span id="cityPct" style="color:#fcd34d">0%</span></div><div style="font-size:11px;color:#94a3b8;margin-top:2px"><span id="hudZonesLabel">Зоны:</span><span id="zonesDone">0</span>/<span id="zonesTotal">0</span></div></div><div class="hud-top-right"><div class="hud-card"><div class="hud-stat"><div class="hud-label" id="hudCashLabel">💰 Деньги</div><div class="hud-value cash" id="cashVal">$0</div></div></div><div class="hud-card"><div class="hud-stat"><div class="hud-label" id="hudSnowLabel">🎒 Снег</div><div class="hud-value" id="snowVal">0 / 10</div></div></div><div class="hud-row"><button class="btn" id="btnShop" style="padding:8px 14px;font-size:12px">🛒<span id="btnShopText">Магазин (U)</span></button><button class="btn" id="btnMute" style="padding:8px 12px;font-size:12px">🔊</button><button class="btn" id="btnPause" style="padding:8px 12px;font-size:12px">⏸ ESC</button></div></div></div><div class="hud-gauges"><div class="gauge"><div class="gauge-bar"><div class="gauge-fill" id="warmthFill" style="background:linear-gradient(0deg,#f97316,#fbbf24);height:100%"></div></div><div class="gauge-val" id="warmthVal">100</div><div class="gauge-lbl" id="warmthLbl">ТЕПЛО</div></div><div class="gauge"><div class="gauge-bar"><div class="gauge-fill" id="hpFill" style="background:linear-gradient(0deg,#dc2626,#f87171);height:100%"></div></div><div class="gauge-val" id="hpVal">100</div><div class="gauge-lbl">HP</div></div><div class="gauge"><div class="gauge-bar"><div class="gauge-fill" id="staminaFill" style="background:linear-gradient(0deg,#10b981,#34d399);height:100%"></div></div><div class="gauge-val" id="staminaVal">100</div><div class="gauge-lbl" id="staminaLbl">СПРИНТ</div></div></div><div class="hud-task hidden" id="taskBanner"><div class="hud-task-title" id="taskTitle"></div><div class="hud-task-hint" id="taskHint"></div></div><div class="hud-prompt hidden" id="prompt"><span class="key" id="promptKey">E</span><span id="promptText"></span></div><div class="crosshair"></div><div class="hud-controls" id="hudControls">WASD — ходить · Shift — бег · Space — прыжок · ЛКМ — лопата · E — действие · U — магазин · ESC — пауза</div></div><div id="shop" class="hidden"><div class="shop-card"><button class="shop-close" id="shopClose">×</button><div class="shop-title" id="shopTitle">🛒 Магазин улучшений</div><div class="shop-sub" id="shopSub">Улучшай снаряжение, чтобы работать быстрее и дольше</div><div class="shop-grid" id="shopGrid"></div></div></div><div id="pause" class="hidden"><div class="pause-card"><div class="pause-title" id="pauseTitle">⏸ Пауза</div><div class="pause-sub" id="pauseSub">Игра приостановлена. Снег и тепло подождут твоего возвращения во двор.</div><div class="pause-buttons"><button class="btn btn-primary" id="btnResume">▶ Продолжить игру</button><button class="btn" id="btnSettings">⚙ Настройки</button><button class="btn btn-danger" id="btnNewGame">🔄 Новая игра</button><button class="btn" id="btnToMenu">🏠 Выйти в главное меню</button></div></div></div><div id="settings" class="hidden"><div class="settings-card"><div class="settings-title" id="settingsTitle">⚙ Настройки</div><div class="settings-group"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px" id="settingsLangGroup">Язык</div><div class="settings-row"><div class="settings-label" id="settingsLangLabel">🌐 Язык интерфейса</div><select id="settingsLangSelect" class="settings-lang-select"></select></div></div><div class="settings-group"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px" id="settingsControlGroup">Управление</div><div class="settings-row"><div class="settings-label" id="settingsSensLabel">🖱 Чувствительность мыши</div><input type="range" min="0.3" max="3.0" step="0.1" value="1.0" class="settings-slider" id="setSens"><div class="settings-value" id="setSensVal">1.0</div></div></div><div class="settings-group"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px" id="settingsSoundGroup">Звук</div><div class="settings-row"><div class="settings-label" id="settingsVolLabel">🔊 Общая громкость</div><input type="range" min="0" max="100" step="5" value="80" class="settings-slider" id="setVol"><div class="settings-value" id="setVolVal">80%</div></div><div class="settings-row"><div class="settings-label" id="settingsSfxLabel">🎵 Эффекты</div><input type="range" min="0" max="100" step="5" value="100" class="settings-slider" id="setSfx"><div class="settings-value" id="setSfxVal">100%</div></div></div><div class="settings-group"><div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px" id="settingsGraphicsGroup">Графика</div><div class="settings-row"><div class="settings-label" id="settingsFogLabel">🌫 Дальность тумана</div><input type="range" min="0.005" max="0.025" step="0.001" value="0.009" class="settings-slider" id="setFog"><div class="settings-value" id="setFogVal">Даль</div></div><div class="settings-row"><div class="settings-label" id="settingsQualityLabel">✨ Качество частиц</div><input type="range" min="1500" max="5000" step="500" value="4500" class="settings-slider" id="setQuality"><div class="settings-value" id="setQualityVal">Высокое</div></div></div><div class="settings-actions"><button class="btn" id="btnSettingsBack">← Назад</button></div></div></div><div id="toast"></div><div class="frost" id="frost"></div><div id="victory" class="hidden"><div class="victory-card"><div class="victory-title" id="victoryTitle">🏆 Город очищен!</div><div class="victory-sub" id="victorySub">Весь район свободен от снега. С Новым Годом!</div><div class="victory-stats"><div class="victory-stat"><div class="victory-stat-lbl" id="vTimeLbl">Время</div><div class="victory-stat-val" id="vTime">00:00</div></div><div class="victory-stat"><div class="victory-stat-lbl" id="vEarnedLbl">Заработано</div><div class="victory-stat-val" id="vEarned">$0</div></div><div class="victory-stat"><div class="victory-stat-lbl" id="vZonesLbl">Зон очищено</div><div class="victory-stat-val" id="vZones">0</div></div><div class="victory-stat"><div class="victory-stat-lbl" id="vSnowLbl">Снега убрано</div><div class="victory-stat-val" id="vSnow">0</div></div></div><button class="btn btn-primary" id="btnRestart">Играть снова</button></div></div><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script><script type="module">import * as THREE from 'three';
+
+// ============ СИСТЕМА ПЕРЕВОДОВ (15 ЯЗЫКОВ) ============
+const LANGUAGES = {
+  ru: { name: 'Русский', code: 'RU', dir: 'ltr' },
+  en: { name: 'English', code: 'EN', dir: 'ltr' },
+  uk: { name: 'Українська', code: 'UK', dir: 'ltr' },
+  it: { name: 'Italiano', code: 'IT', dir: 'ltr' },
+  fr: { name: 'Français', code: 'FR', dir: 'ltr' },
+  es: { name: 'Español', code: 'ES', dir: 'ltr' },
+  de: { name: 'Deutsch', code: 'DE', dir: 'ltr' },
+  pt: { name: 'Português', code: 'PT', dir: 'ltr' },
+  pl: { name: 'Polski', code: 'PL', dir: 'ltr' },
+  tr: { name: 'Türkçe', code: 'TR', dir: 'ltr' },
+  ja: { name: '日本語', code: 'JA', dir: 'ltr' },
+  ko: { name: '한국어', code: 'KO', dir: 'ltr' },
+  zh: { name: '中文', code: 'ZH', dir: 'ltr' },
+  hi: { name: 'हिन्दी', code: 'HI', dir: 'ltr' },
+  ar: { name: 'العربية', code: 'AR', dir: 'rtl' }
+};
+
+const TRANSLATIONS = {
+  ru: {
+    season:'ЗИМА 2026', title:'Уборка снега<br/><span>во дворе</span>',
+    desc:'Полноценная зимняя смена (~1 час): убирай глубокий многослойный снег во дворах, с машин и крыш панельных домов. Грейся у печки. Прогресс сохраняется автоматически.',
+    start:'▶ Начать смену', continue:'Продолжить', best:'Лучший результат: {0}% города',
+    controls:'WASD — ходить · Shift — бег · Space — прыжок · ЛКМ — махать лопатой · E — взаимодействие · U — магазин · ESC — пауза',
+    city:'Город:', zones:'Зоны:', cash:'💰 Деньги', snow:'🎒 Снег', shop:'Магазин (U)',
+    warmth:'ТЕПЛО', sprint:'СПРИНТ',
+    shopTitle:'🛒 Магазин улучшений', shopSub:'Улучшай снаряжение, чтобы работать быстрее и дольше',
+    pause:'⏸ Пауза', pauseSub:'Игра приостановлена. Снег и тепло подождут твоего возвращения во двор.',
+    resume:'▶ Продолжить игру', settings:'⚙ Настройки', newGame:'🔄 Новая игра', toMenu:'🏠 Выйти в главное меню',
+    settingsTitle:'⚙ Настройки', langGroup:'Язык', langLabel:'🌐 Язык интерфейса',
+    controlGroup:'Управление', sensLabel:'🖱 Чувствительность мыши',
+    soundGroup:'Звук', volLabel:'🔊 Общая громкость', sfxLabel:'🎵 Эффекты',
+    graphicsGroup:'Графика', fogLabel:'🌫 Дальность тумана', qualityLabel:'✨ Качество частиц',
+    back:'← Назад',
+    victory:'🏆 Город очищен!', victorySub:'Весь район свободен от снега. С Новым Годом!',
+    time:'Время', earned:'Заработано', zonesCleared:'Зон очищено', snowCleared:'Снега убрано', restart:'Играть снова',
+    tasks:{
+      courtyard:{title:'Центральный двор',hint:'Убери снег в центре двора'},
+      cars_west:{title:'Машины и западная аллея',hint:'Очисти машины от сугробов'},
+      east_entry:{title:'Вход в дом №3',hint:'Освободи вход в восточный 5-этажный дом'},
+      ne_yard:{title:'Двор дома №4',hint:'Пройди за дом №1 к новому 9-этажному'},
+      path_south:{title:'Южная дорожка',hint:'Проложи путь к югу'},
+      roof_1:{title:'Крыша дома №1',hint:'Поднимись по лестнице и счисти снег с крыши'},
+      roof_2:{title:'Крыша дома №2',hint:'Самая большая крыша — самая высокая оплата!'},
+      alley_north:{title:'Северная аллея',hint:'Расчисти путь между северными домами'},
+      alley_east:{title:'Восточная аллея',hint:'Пройди к восточным домам'},
+      alley_west:{title:'Западная аллея',hint:'Пройди к западным домам'},
+      around_stove:{title:'Вокруг печки',hint:'Зона у центральной печки'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Острая лопата',desc:'Убирает снег быстрее (мощнее бьёт)'},
+      shovelWidth:{name:'📏 Широкий отвал',desc:'Увеличивает радиус захвата лопаты'},
+      backpack:{name:'🎒 Рюкзак',desc:'Больше снега до разгрузки у печки'},
+      jacket:{name:'🧥 Куртка',desc:'Медленнее замерзаешь'},
+      boots:{name:'👢 Ботинки',desc:'Быстрее ходишь'}
+    },
+    toasts:{
+      zoneCleared:'✅ Зона "{0}" очищена! +${1}', snowDumped:'💰 Сдано снега: +${0}',
+      warmed:'🔥 Согрелся у печки', roof:'🏢 Ты на крыше', down:'🚪 Спустился вниз',
+      upgrade:'✅ Улучшение куплено!', frozen:'💀 Ты замёрз насмерть! Все прогресс потерян...',
+      backpackFull:'🎒 Рюкзак полон! Иди к печке сдавать снег',
+      noJump:'💨 Нет сил прыгать! Подожди восстановления',
+      boulder:'🧊 Глыба! +{0} снега в рюкзак',
+      multi:'🌨️ Сгреб {0} сугробов (+{1} снега)!', car:'🚗 Машина очищена! +$15'
+    },
+    prompts:{dump:'Сдать снег ({0}) → ${1}', warm:'Погреться у печки', up:'Подняться на крышу', down:'Спуститься вниз'},
+    loading:['Проверяем инвентарь','Заправляем печки','Чистим лопаты','Смотрим прогноз погоды','Выходим на смену'],
+    loadTitle:'Выходим на смену...', max:'МАКС', buy:'Купить',
+    fogLabels:['Очень даль','Даль','Средне','Близко','Очень близко'],
+    qualityLabels:['Низкое','Среднее','Высокое','Ультра'],
+    confirmNewGame:'Начать новую игру? Весь прогресс будет сброшен.',
+    noSave:'Нет сохранения'
+  },
+  en: {
+    season:'WINTER 2026', title:'Snow Shoveling<br/><span>in the Yard</span>',
+    desc:'Full winter shift (~1 hour): clear deep layered snow from yards, cars, and apartment roofs. Warm up by the stove. Progress saves automatically.',
+    start:'▶ Start Shift', continue:'Continue', best:'Best result: {0}% of city',
+    controls:'WASD — walk · Shift — run · Space — jump · LMB — swing shovel · E — interact · U — shop · ESC — pause',
+    city:'City:', zones:'Zones:', cash:'💰 Money', snow:'🎒 Snow', shop:'Shop (U)',
+    warmth:'WARMTH', sprint:'SPRINT',
+    shopTitle:'🛒 Upgrade Shop', shopSub:'Upgrade your gear to work faster and longer',
+    pause:'⏸ Pause', pauseSub:'Game paused. Snow and warmth await your return.',
+    resume:'▶ Resume Game', settings:'⚙ Settings', newGame:'🔄 New Game', toMenu:'🏠 Exit to Main Menu',
+    settingsTitle:'⚙ Settings', langGroup:'Language', langLabel:'🌐 Interface Language',
+    controlGroup:'Controls', sensLabel:'🖱 Mouse Sensitivity',
+    soundGroup:'Sound', volLabel:'🔊 Master Volume', sfxLabel:'🎵 Effects',
+    graphicsGroup:'Graphics', fogLabel:'🌫 Fog Distance', qualityLabel:'✨ Particle Quality',
+    back:'← Back',
+    victory:'🏆 City Cleared!', victorySub:'The entire district is free of snow. Happy New Year!',
+    time:'Time', earned:'Earned', zonesCleared:'Zones Cleared', snowCleared:'Snow Cleared', restart:'Play Again',
+    tasks:{
+      courtyard:{title:'Central Yard',hint:'Clear snow in the central yard'},
+      cars_west:{title:'Cars & West Alley',hint:'Clear snow from cars'},
+      east_entry:{title:'Building #3 Entrance',hint:'Clear entrance to eastern 5-story building'},
+      ne_yard:{title:'Building #4 Yard',hint:'Go behind building #1 to new 9-story'},
+      path_south:{title:'South Path',hint:'Clear path to the south'},
+      roof_1:{title:'Building #1 Roof',hint:'Climb stairs and clear snow from roof'},
+      roof_2:{title:'Building #2 Roof',hint:'Largest roof — highest pay!'},
+      alley_north:{title:'North Alley',hint:'Clear path between northern buildings'},
+      alley_east:{title:'East Alley',hint:'Go to eastern buildings'},
+      alley_west:{title:'West Alley',hint:'Go to western buildings'},
+      around_stove:{title:'Around Stove',hint:'Zone near central stove'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Sharp Shovel',desc:'Clears snow faster (hits harder)'},
+      shovelWidth:{name:'📏 Wide Blade',desc:'Increases shovel grab radius'},
+      backpack:{name:'🎒 Backpack',desc:'More snow before unloading at stove'},
+      jacket:{name:'🧥 Jacket',desc:'Freeze slower'},
+      boots:{name:'👢 Boots',desc:'Walk faster'}
+    },
+    toasts:{
+      zoneCleared:'✅ Zone "{0}" cleared! +${1}', snowDumped:'💰 Snow dumped: +${0}',
+      warmed:'🔥 Warmed up by stove', roof:'🏢 You\'re on the roof', down:'🚪 Went downstairs',
+      upgrade:'✅ Upgrade purchased!', frozen:'💀 You froze to death! All progress lost...',
+      backpackFull:'🎒 Backpack full! Go to stove to dump snow',
+      noJump:'💨 No stamina to jump! Wait for recovery',
+      boulder:'🧊 Boulder! +{0} snow in backpack',
+      multi:'🌨️ Cleared {0} snow piles (+{1} snow)!', car:'🚗 Car cleared! +$15'
+    },
+    prompts:{dump:'Dump snow ({0}) → ${1}', warm:'Warm up by stove', up:'Climb to roof', down:'Go downstairs'},
+    loading:['Checking inventory','Firing up stoves','Cleaning shovels','Checking weather forecast','Starting shift'],
+    loadTitle:'Starting shift...', max:'MAX', buy:'Buy',
+    fogLabels:['Very far','Far','Medium','Close','Very close'],
+    qualityLabels:['Low','Medium','High','Ultra'],
+    confirmNewGame:'Start a new game? All progress will be reset.',
+    noSave:'No save found'
+  },
+  uk: {
+    season:'ЗИМА 2026', title:'Прибирання снігу<br/><span>у дворі</span>',
+    desc:'Повна зимова зміна (~1 година): прибирай глибокий багатшаровий сніг у дворах, з машин і дахів панельних будинків. Грійся біля печі. Прогрес зберігається автоматично.',
+    start:'▶ Почати зміну', continue:'Продовжити', best:'Найкращий результат: {0}% міста',
+    controls:'WASD — ходити · Shift — бігти · Space — стрибок · ЛКМ — махати лопатою · E — взаємодія · U — магазин · ESC — пауза',
+    city:'Місто:', zones:'Зони:', cash:'💰 Гроші', snow:'🎒 Сніг', shop:'Магазин (U)',
+    warmth:'ТЕПЛО', sprint:'СПРИНТ',
+    shopTitle:'🛒 Магазин покращень', shopSub:'Покращуй спорядження, щоб працювати швидше і довше',
+    pause:'⏸ Пауза', pauseSub:'Гру призупинено. Сніг і тепло чекають твого повернення.',
+    resume:'▶ Продовжити гру', settings:'⚙ Налаштування', newGame:'🔄 Нова гра', toMenu:'🏠 Вийти в головне меню',
+    settingsTitle:'⚙ Налаштування', langGroup:'Мова', langLabel:'🌐 Мова інтерфейсу',
+    controlGroup:'Керування', sensLabel:'🖱 Чутливість миші',
+    soundGroup:'Звук', volLabel:'🔊 Загальна гучність', sfxLabel:'🎵 Ефекти',
+    graphicsGroup:'Графіка', fogLabel:'🌫 Далекоглядність туману', qualityLabel:'✨ Якість частинок',
+    back:'← Назад',
+    victory:'🏆 Місто очищено!', victorySub:'Весь район вільний від снігу. З Новим Роком!',
+    time:'Час', earned:'Зароблено', zonesCleared:'Зон очищено', snowCleared:'Снігу прибрано', restart:'Грати знову',
+    tasks:{
+      courtyard:{title:'Центральний двір',hint:'Прибери сніг у центрі двору'},
+      cars_west:{title:'Машини та західна алея',hint:'Очисти машини від сугробів'},
+      east_entry:{title:'Вхід у будинок №3',hint:'Звільни вхід у східний 5-поверховий будинок'},
+      ne_yard:{title:'Двір будинку №4',hint:'Пройди за будинок №1 до нового 9-поверхового'},
+      path_south:{title:'Південна стежка',hint:'Проклади шлях на південь'},
+      roof_1:{title:'Дах будинку №1',hint:'Піднімись сходами і зчисти сніг з даху'},
+      roof_2:{title:'Дах будинку №2',hint:'Найбільший дах — найвища оплата!'},
+      alley_north:{title:'Північна алея',hint:'Розчисти шлях між північними будинками'},
+      alley_east:{title:'Східна алея',hint:'Пройди до східних будинків'},
+      alley_west:{title:'Західна алея',hint:'Пройди до західних будинків'},
+      around_stove:{title:'Навколо печі',hint:'Зона біля центральної печі'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Гостра лопата',desc:'Прибирає сніг швидше (сильніше б\'є)'},
+      shovelWidth:{name:'📏 Широкий відвал',desc:'Збільшує радіус захоплення лопати'},
+      backpack:{name:'🎒 Рюкзак',desc:'Більше снігу до розвантаження біля печі'},
+      jacket:{name:'🧥 Куртка',desc:'Повільніше замерзаєш'},
+      boots:{name:'👢 Чоботи',desc:'Швидше ходиш'}
+    },
+    toasts:{
+      zoneCleared:'✅ Зону "{0}" очищено! +${1}', snowDumped:'💰 Здано снігу: +${0}',
+      warmed:'🔥 Зігрівся біля печі', roof:'🏢 Ти на даху', down:'🚪 Спустився вниз',
+      upgrade:'✅ Покращення куплено!', frozen:'💀 Ти замерз насмерть! Весь прогрес втрачено...',
+      backpackFull:'🎒 Рюкзак повний! Іди до печі здавати сніг',
+      noJump:'💨 Немає сил стрибати! Зачекай відновлення',
+      boulder:'🧊 Брила! +{0} снігу в рюкзак',
+      multi:'🌨️ Згріб {0} сугробів (+{1} снігу)!', car:'🚗 Машина очищена! +$15'
+    },
+    prompts:{dump:'Здати сніг ({0}) → ${1}', warm:'Погрітися біля печі', up:'Піднятися на дах', down:'Спуститися вниз'},
+    loading:['Перевіряємо інвентар','Розпалюємо печі','Чистимо лопати','Дивимось прогноз погоди','Виходимо на зміну'],
+    loadTitle:'Виходимо на зміну...', max:'МАКС', buy:'Купити',
+    fogLabels:['Дуже далеко','Далеко','Середньо','Близько','Дуже близько'],
+    qualityLabels:['Низька','Середня','Висока','Ультра'],
+    confirmNewGame:'Почати нову гру? Весь прогрес буде скинуто.',
+    noSave:'Немає збереження'
+  },
+  it: {
+    season:'INVERNO 2026', title:'Pala la neve<br/><span>nel cortile</span>',
+    desc:'Turno invernale completo (~1 ora): rimuovi la neve profonda dai cortili, dalle auto e dai tetti dei condomini. Scaldati alla stufa. I progressi si salvano automaticamente.',
+    start:'▶ Inizia turno', continue:'Continua', best:'Miglior risultato: {0}% della città',
+    controls:'WASD — cammina · Shift — corri · Spazio — salta · LMB — mena la pala · E — interagisci · U — negozio · ESC — pausa',
+    city:'Città:', zones:'Zone:', cash:'💰 Soldi', snow:'🎒 Neve', shop:'Negozio (U)',
+    warmth:'CALORE', sprint:'SCATTO',
+    shopTitle:'🛒 Negozio miglioramenti', shopSub:'Migliora la tua attrezzatura per lavorare più veloce e a lungo',
+    pause:'⏸ Pausa', pauseSub:'Gioco in pausa. La neve e il calore aspettano il tuo ritorno.',
+    resume:'▶ Riprendi gioco', settings:'⚙ Impostazioni', newGame:'🔄 Nuova partita', toMenu:'🏠 Esci al menu principale',
+    settingsTitle:'⚙ Impostazioni', langGroup:'Lingua', langLabel:'🌐 Lingua interfaccia',
+    controlGroup:'Controlli', sensLabel:'🖱 Sensibilità mouse',
+    soundGroup:'Audio', volLabel:'🔊 Volume principale', sfxLabel:'🎵 Effetti',
+    graphicsGroup:'Grafica', fogLabel:'🌫 Distanza nebbia', qualityLabel:'✨ Qualità particelle',
+    back:'← Indietro',
+    victory:'🏆 Città pulita!', victorySub:'L\'intero quartiere è libero dalla neve. Buon Anno!',
+    time:'Tempo', earned:'Guadagnato', zonesCleared:'Zone pulite', snowCleared:'Neve rimossa', restart:'Gioca ancora',
+    tasks:{
+      courtyard:{title:'Cortile centrale',hint:'Pulisci la neve nel cortile centrale'},
+      cars_west:{title:'Auto e viale ovest',hint:'Pulisci la neve dalle auto'},
+      east_entry:{title:'Ingresso edificio #3',hint:'Libera l\'ingresso all\'edificio est di 5 piani'},
+      ne_yard:{title:'Cortile edificio #4',hint:'Vai dietro l\'edificio #1 al nuovo palazzo di 9 piani'},
+      path_south:{title:'Sentiero sud',hint:'Apri il percorso verso sud'},
+      roof_1:{title:'Tetto edificio #1',hint:'Sali le scale e pulisci la neve dal tetto'},
+      roof_2:{title:'Tetto edificio #2',hint:'Il tetto più grande — paga di più!'},
+      alley_north:{title:'Viale nord',hint:'Pulisci il percorso tra gli edifici nord'},
+      alley_east:{title:'Viale est',hint:'Vai agli edifici est'},
+      alley_west:{title:'Viale ovest',hint:'Vai agli edifici ovest'},
+      around_stove:{title:'Intorno alla stufa',hint:'Zona vicino alla stufa centrale'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Pala affilata',desc:'Rimuove la neve più velocemente'},
+      shovelWidth:{name:'📏 Lama larga',desc:'Aumenta il raggio di presa della pala'},
+      backpack:{name:'🎒 Zaino',desc:'Più neve prima di scaricare alla stufa'},
+      jacket:{name:'🧥 Giacca',desc:'Congeli più lentamente'},
+      boots:{name:'👢 Stivali',desc:'Cammini più veloce'}
+    },
+    toasts:{
+      zoneCleared:'✅ Zona "{0}" pulita! +${1}', snowDumped:'💰 Neve scaricata: +${0}',
+      warmed:'🔥 Ti sei scaldato alla stufa', roof:'🏢 Sei sul tetto', down:'🚪 Sei sceso',
+      upgrade:'✅ Miglioramento acquistato!', frozen:'💀 Sei congelato a morte! Tutti i progressi persi...',
+      backpackFull:'🎒 Zaino pieno! Vai alla stufa a scaricare',
+      noJump:'💨 Senza fiato per saltare! Aspetta il recupero',
+      boulder:'🧊 Blocco! +{0} neve nello zaino',
+      multi:'🌨️ Raccolti {0} mucchi (+{1} neve)!', car:'🚗 Auto pulita! +$15'
+    },
+    prompts:{dump:'Scarica neve ({0}) → ${1}', warm:'Scaldati alla stufa', up:'Sali sul tetto', down:'Scendi'},
+    loading:['Controllo inventario','Accendo le stufe','Pulisco le pale','Controllo meteo','Inizio turno'],
+    loadTitle:'Inizio turno...', max:'MAX', buy:'Compra',
+    fogLabels:['Molto lontano','Lontano','Medio','Vicino','Molto vicino'],
+    qualityLabels:['Bassa','Media','Alta','Ultra'],
+    confirmNewGame:'Iniziare una nuova partita? Tutti i progressi saranno persi.',
+    noSave:'Nessun salvataggio'
+  },
+  fr: {
+    season:'HIVER 2026', title:'Déneigement<br/><span>de la cour</span>',
+    desc:'Quart d\'hiver complet (~1h) : dégage la neige épaisse des cours, des voitures et des toits d\'immeubles. Réchauffe-toi au poêle. La progression est sauvegardée automatiquement.',
+    start:'▶ Commencer le quart', continue:'Continuer', best:'Meilleur résultat : {0}% de la ville',
+    controls:'WASD — marcher · Shift — courir · Espace — sauter · CG — donner un coup de pelle · E — interagir · U — boutique · ESC — pause',
+    city:'Ville :', zones:'Zones :', cash:'💰 Argent', snow:'🎒 Neige', shop:'Boutique (U)',
+    warmth:'CHALEUR', sprint:'SPRINT',
+    shopTitle:'🛒 Boutique d\'améliorations', shopSub:'Améliore ton équipement pour travailler plus vite et plus longtemps',
+    pause:'⏸ Pause', pauseSub:'Jeu en pause. La neige et la chaleur attendent ton retour.',
+    resume:'▶ Reprendre le jeu', settings:'⚙ Paramètres', newGame:'🔄 Nouvelle partie', toMenu:'🏠 Retour au menu principal',
+    settingsTitle:'⚙ Paramètres', langGroup:'Langue', langLabel:'🌐 Langue de l\'interface',
+    controlGroup:'Contrôles', sensLabel:'🖱 Sensibilité souris',
+    soundGroup:'Son', volLabel:'🔊 Volume principal', sfxLabel:'🎵 Effets',
+    graphicsGroup:'Graphismes', fogLabel:'🌫 Distance du brouillard', qualityLabel:'✨ Qualité des particules',
+    back:'← Retour',
+    victory:'🏆 Ville nettoyée !', victorySub:'Tout le quartier est libre de neige. Bonne année !',
+    time:'Temps', earned:'Gagné', zonesCleared:'Zones nettoyées', snowCleared:'Neige retirée', restart:'Rejouer',
+    tasks:{
+      courtyard:{title:'Cour centrale',hint:'Nettoie la neige dans la cour centrale'},
+      cars_west:{title:'Voitures et allée ouest',hint:'Nettoie la neige des voitures'},
+      east_entry:{title:'Entrée immeuble n°3',hint:'Libère l\'entrée de l\'immeuble est de 5 étages'},
+      ne_yard:{title:'Cour immeuble n°4',hint:'Passe derrière l\'immeuble n°1 vers le nouveau 9 étages'},
+      path_south:{title:'Chemin sud',hint:'Ouvre le chemin vers le sud'},
+      roof_1:{title:'Toit immeuble n°1',hint:'Monte les escaliers et dégage le toit'},
+      roof_2:{title:'Toit immeuble n°2',hint:'Le plus grand toit — paie le plus !'},
+      alley_north:{title:'Allée nord',hint:'Nettoie le chemin entre les immeubles nord'},
+      alley_east:{title:'Allée est',hint:'Va vers les immeubles est'},
+      alley_west:{title:'Allée ouest',hint:'Va vers les immeubles ouest'},
+      around_stove:{title:'Autour du poêle',hint:'Zone près du poêle central'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Pelle affûtée',desc:'Dégage la neige plus vite'},
+      shovelWidth:{name:'📏 Large lame',desc:'Augmente le rayon de prise de la pelle'},
+      backpack:{name:'🎒 Sac à dos',desc:'Plus de neige avant déchargement'},
+      jacket:{name:'🧥 Veste',desc:'Tu gèles plus lentement'},
+      boots:{name:'👢 Bottes',desc:'Tu marches plus vite'}
+    },
+    toasts:{
+      zoneCleared:'✅ Zone "{0}" nettoyée ! +${1}', snowDumped:'💰 Neige déchargée : +${0}',
+      warmed:'🔥 Réchauffé au poêle', roof:'🏢 Tu es sur le toit', down:'🚪 Tu es descendu',
+      upgrade:'✅ Amélioration achetée !', frozen:'💀 Tu es mort de froid ! Toute la progression perdue...',
+      backpackFull:'🎒 Sac plein ! Va au poêle décharger',
+      noJump:'💨 Pas d\'énergie pour sauter ! Attends la récupération',
+      boulder:'🧊 Bloc ! +{0} neige dans le sac',
+      multi:'🌨️ {0} tas raclés (+{1} neige) !', car:'🚗 Voiture nettoyée ! +$15'
+    },
+    prompts:{dump:'Décharger neige ({0}) → ${1}', warm:'Se réchauffer au poêle', up:'Monter sur le toit', down:'Descendre'},
+    loading:['Vérification inventaire','Allumage des poêles','Nettoyage des pelles','Météo','Début du quart'],
+    loadTitle:'Début du quart...', max:'MAX', buy:'Acheter',
+    fogLabels:['Très loin','Loin','Moyen','Près','Très près'],
+    qualityLabels:['Basse','Moyenne','Haute','Ultra'],
+    confirmNewGame:'Commencer une nouvelle partie ? Toute progression sera perdue.',
+    noSave:'Aucune sauvegarde'
+  },
+  es: {
+    season:'INVIERNO 2026', title:'Palear la nieve<br/><span>del patio</span>',
+    desc:'Turno invernal completo (~1 hora): quita la nieve profunda de los patios, coches y tejados de los bloques de pisos. Caliéntate en la estufa. El progreso se guarda automáticamente.',
+    start:'▶ Empezar turno', continue:'Continuar', best:'Mejor resultado: {0}% de la ciudad',
+    controls:'WASD — caminar · Shift — correr · Espacio — saltar · Click izq — palear · E — interactuar · U — tienda · ESC — pausa',
+    city:'Ciudad:', zones:'Zonas:', cash:'💰 Dinero', snow:'🎒 Nieve', shop:'Tienda (U)',
+    warmth:'CALOR', sprint:'SPRINT',
+    shopTitle:'🛒 Tienda de mejoras', shopSub:'Mejora tu equipo para trabajar más rápido y más tiempo',
+    pause:'⏸ Pausa', pauseSub:'Juego pausado. La nieve y el calor esperan tu regreso.',
+    resume:'▶ Continuar juego', settings:'⚙ Ajustes', newGame:'🔄 Nueva partida', toMenu:'🏠 Salir al menú principal',
+    settingsTitle:'⚙ Ajustes', langGroup:'Idioma', langLabel:'🌐 Idioma de interfaz',
+    controlGroup:'Controles', sensLabel:'🖱 Sensibilidad del ratón',
+    soundGroup:'Sonido', volLabel:'🔊 Volumen principal', sfxLabel:'🎵 Efectos',
+    graphicsGroup:'Gráficos', fogLabel:'🌫 Distancia de niebla', qualityLabel:'✨ Calidad de partículas',
+    back:'← Atrás',
+    victory:'🏆 ¡Ciudad limpia!', victorySub:'Todo el barrio está libre de nieve. ¡Feliz Año Nuevo!',
+    time:'Tiempo', earned:'Ganado', zonesCleared:'Zonas limpias', snowCleared:'Nieve retirada', restart:'Jugar de nuevo',
+    tasks:{
+      courtyard:{title:'Patio central',hint:'Quita la nieve del patio central'},
+      cars_west:{title:'Coches y callejón oeste',hint:'Limpia la nieve de los coches'},
+      east_entry:{title:'Entrada edificio nº3',hint:'Libera la entrada al edificio este de 5 plantas'},
+      ne_yard:{title:'Patio edificio nº4',hint:'Ve detrás del edificio nº1 al nuevo de 9 plantas'},
+      path_south:{title:'Sendero sur',hint:'Abre el camino hacia el sur'},
+      roof_1:{title:'Tejado edificio nº1',hint:'Sube las escaleras y limpia el tejado'},
+      roof_2:{title:'Tejado edificio nº2',hint:'¡El tejado más grande — paga más!'},
+      alley_north:{title:'Callejón norte',hint:'Limpia el camino entre los edificios norte'},
+      alley_east:{title:'Callejón este',hint:'Ve a los edificios este'},
+      alley_west:{title:'Callejón oeste',hint:'Ve a los edificios oeste'},
+      around_stove:{title:'Alrededor de la estufa',hint:'Zona cerca de la estufa central'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Pala afilada',desc:'Quita nieve más rápido'},
+      shovelWidth:{name:'📏 Hoja ancha',desc:'Aumenta el radio de agarre de la pala'},
+      backpack:{name:'🎒 Mochila',desc:'Más nieve antes de descargar'},
+      jacket:{name:'🧥 Chaqueta',desc:'Te congelas más lento'},
+      boots:{name:'👢 Botas',desc:'Caminas más rápido'}
+    },
+    toasts:{
+      zoneCleared:'✅ ¡Zona "{0}" limpia! +${1}', snowDumped:'💰 Nieve descargada: +${0}',
+      warmed:'🔥 Te calentaste en la estufa', roof:'🏢 Estás en el tejado', down:'🚪 Bajaste',
+      upgrade:'✅ ¡Mejora comprada!', frozen:'💀 ¡Te congelaste! Todo el progreso perdido...',
+      backpackFull:'🎒 ¡Mochila llena! Ve a la estufa a descargar',
+      noJump:'💨 ¡Sin energía para saltar! Espera recuperación',
+      boulder:'🧊 ¡Bloque! +{0} nieve en la mochila',
+      multi:'🌨️ ¡{0} montones (+{1} nieve)!', car:'🚗 ¡Coche limpio! +$15'
+    },
+    prompts:{dump:'Descargar nieve ({0}) → ${1}', warm:'Calentarse en la estufa', up:'Subir al tejado', down:'Bajar'},
+    loading:['Revisando inventario','Encendiendo estufas','Limpiando palas','Revisando clima','Empezando turno'],
+    loadTitle:'Empezando turno...', max:'MÁX', buy:'Comprar',
+    fogLabels:['Muy lejos','Lejos','Medio','Cerca','Muy cerca'],
+    qualityLabels:['Baja','Media','Alta','Ultra'],
+    confirmNewGame:'¿Empezar nueva partida? Todo el progreso se perderá.',
+    noSave:'No hay partida guardada'
+  },
+  de: {
+    season:'WINTER 2026', title:'Schaufeln im<br/><span>Hof</span>',
+    desc:'Volle Winter-Schicht (~1 Std.): Räume tiefen Schnee von Höfen, Autos und Dächern. Wärm dich am Ofen. Fortschritt wird automatisch gespeichert.',
+    start:'▶ Schicht starten', continue:'Fortsetzen', best:'Bestes Ergebnis: {0}% der Stadt',
+    controls:'WASD — gehen · Shift — rennen · Space — springen · LMB — schaufeln · E — interagieren · U — Shop · ESC — Pause',
+    city:'Stadt:', zones:'Zonen:', cash:'💰 Geld', snow:'🎒 Schnee', shop:'Shop (U)',
+    warmth:'WÄRME', sprint:'SPRINT',
+    shopTitle:'🛒 Verbesserungs-Shop', shopSub:'Verbessere deine Ausrüstung',
+    pause:'⏸ Pause', pauseSub:'Spiel pausiert. Schnee und Wärme warten auf deine Rückkehr.',
+    resume:'▶ Weiterspielen', settings:'⚙ Einstellungen', newGame:'🔄 Neues Spiel', toMenu:'🏠 Zum Hauptmenü',
+    settingsTitle:'⚙ Einstellungen', langGroup:'Sprache', langLabel:'🌐 Sprache',
+    controlGroup:'Steuerung', sensLabel:'🖱 Maus-Empfindlichkeit',
+    soundGroup:'Ton', volLabel:'🔊 Hauptlautstärke', sfxLabel:'🎵 Effekte',
+    graphicsGroup:'Grafik', fogLabel:'🌫 Nebel-Distanz', qualityLabel:'✨ Partikel-Qualität',
+    back:'← Zurück',
+    victory:'🏆 Stadt gereinigt!', victorySub:'Das ganze Viertel ist schneefrei. Frohes neues Jahr!',
+    time:'Zeit', earned:'Verdient', zonesCleared:'Zonen gereinigt', snowCleared:'Schnee geräumt', restart:'Nochmal spielen',
+    tasks:{
+      courtyard:{title:'Zentraler Hof',hint:'Räume Schnee im zentralen Hof'},
+      cars_west:{title:'Autos & West-Allee',hint:'Räume Schnee von den Autos'},
+      east_entry:{title:'Eingang Haus Nr. 3',hint:'Befreie den Eingang zum östlichen 5-Stock'},
+      ne_yard:{title:'Hof Haus Nr. 4',hint:'Gehe hinter Haus Nr. 1 zum neuen 9-Stock'},
+      path_south:{title:'Südweg',hint:'Räume den Weg nach Süden'},
+      roof_1:{title:'Dach Haus Nr. 1',hint:'Steige die Treppe hoch und räume das Dach'},
+      roof_2:{title:'Dach Haus Nr. 2',hint:'Das größte Dach — höchste Bezahlung!'},
+      alley_north:{title:'Nord-Allee',hint:'Räume den Weg zwischen Nord-Häusern'},
+      alley_east:{title:'Ost-Allee',hint:'Gehe zu den Ost-Häusern'},
+      alley_west:{title:'West-Allee',hint:'Gehe zu den West-Häusern'},
+      around_stove:{title:'Um den Ofen',hint:'Zone beim zentralen Ofen'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Scharfe Schaufel',desc:'Räumt Schnee schneller'},
+      shovelWidth:{name:'📏 Breites Blatt',desc:'Vergrößert den Schaufel-Radius'},
+      backpack:{name:'🎒 Rucksack',desc:'Mehr Schnee vor dem Entladen'},
+      jacket:{name:'🧥 Jacke',desc:'Frierst langsamer'},
+      boots:{name:'👢 Stiefel',desc:'Gehst schneller'}
+    },
+    toasts:{
+      zoneCleared:'✅ Zone "{0}" gereinigt! +${1}', snowDumped:'💰 Schnee abgeladen: +${0}',
+      warmed:'🔥 Am Ofen aufgewärmt', roof:'🏢 Du bist auf dem Dach', down:'🚪 Bist runtergegangen',
+      upgrade:'✅ Verbesserung gekauft!', frozen:'💀 Erfroren! Alle Fortschritte verloren...',
+      backpackFull:'🎒 Rucksack voll! Geh zum Ofen',
+      noJump:'💨 Keine Energie zum Springen!',
+      boulder:'🧊 Brocken! +{0} Schnee im Rucksack',
+      multi:'🌨️ {0} Haufen (+{1} Schnee)!', car:'🚗 Auto gereinigt! +$15'
+    },
+    prompts:{dump:'Schnee abladen ({0}) → ${1}', warm:'Am Ofen wärmen', up:'Aufs Dach steigen', down:'Runtergehen'},
+    loading:['Inventar prüfen','Ofen anheizen','Schaufeln reinigen','Wetter prüfen','Schicht beginnt'],
+    loadTitle:'Schicht beginnt...', max:'MAX', buy:'Kaufen',
+    fogLabels:['Sehr weit','Weit','Mittel','Nah','Sehr nah'],
+    qualityLabels:['Niedrig','Mittel','Hoch','Ultra'],
+    confirmNewGame:'Neues Spiel starten? Aller Fortschritt geht verloren.',
+    noSave:'Kein Spielstand'
+  },
+  pt: {
+    season:'INVERNO 2026', title:'Pá de neve<br/><span>no pátio</span>',
+    desc:'Turno de inverno completo (~1h): limpe neve profunda dos pátios, carros e telhados. Aqueça-se no fogão. Progresso salvo automaticamente.',
+    start:'▶ Iniciar turno', continue:'Continuar', best:'Melhor resultado: {0}% da cidade',
+    controls:'WASD — andar · Shift — correr · Espaço — pular · LMB — pá · E — interagir · U — loja · ESC — pausa',
+    city:'Cidade:', zones:'Zonas:', cash:'💰 Dinheiro', snow:'🎒 Neve', shop:'Loja (U)',
+    warmth:'CALOR', sprint:'TIRO',
+    shopTitle:'🛒 Loja de melhorias', shopSub:'Melhore seu equipamento',
+    pause:'⏸ Pausa', pauseSub:'Jogo pausado. Neve e calor esperam seu retorno.',
+    resume:'▶ Continuar', settings:'⚙ Configurações', newGame:'🔄 Novo jogo', toMenu:'🏠 Sair ao menu',
+    settingsTitle:'⚙ Configurações', langGroup:'Idioma', langLabel:'🌐 Idioma da interface',
+    controlGroup:'Controles', sensLabel:'🖱 Sensibilidade do mouse',
+    soundGroup:'Som', volLabel:'🔊 Volume principal', sfxLabel:'🎵 Efeitos',
+    graphicsGroup:'Gráficos', fogLabel:'🌫 Distância da neblina', qualityLabel:'✨ Qualidade das partículas',
+    back:'← Voltar',
+    victory:'🏆 Cidade limpa!', victorySub:'Todo o bairro está livre de neve. Feliz Ano Novo!',
+    time:'Tempo', earned:'Ganho', zonesCleared:'Zonas limpas', snowCleared:'Neve removida', restart:'Jogar de novo',
+    tasks:{
+      courtyard:{title:'Pátio central',hint:'Limpe a neve no pátio central'},
+      cars_west:{title:'Carros e alameda oeste',hint:'Limpe a neve dos carros'},
+      east_entry:{title:'Entrada prédio nº3',hint:'Libere a entrada do prédio leste'},
+      ne_yard:{title:'Pátio prédio nº4',hint:'Vá atrás do prédio nº1'},
+      path_south:{title:'Caminho sul',hint:'Abra o caminho para o sul'},
+      roof_1:{title:'Telhado prédio nº1',hint:'Suba as escadas e limpe o telhado'},
+      roof_2:{title:'Telhado prédio nº2',hint:'O maior telhado — paga mais!'},
+      alley_north:{title:'Alameda norte',hint:'Limpe o caminho entre prédios norte'},
+      alley_east:{title:'Alameda leste',hint:'Vá aos prédios leste'},
+      alley_west:{title:'Alameda oeste',hint:'Vá aos prédios oeste'},
+      around_stove:{title:'Ao redor do fogão',hint:'Zona perto do fogão central'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Pá afiada',desc:'Limpa neve mais rápido'},
+      shovelWidth:{name:'📏 Lâmina larga',desc:'Aumenta o raio da pá'},
+      backpack:{name:'🎒 Mochila',desc:'Mais neve antes de descarregar'},
+      jacket:{name:'🧥 Jaqueta',desc:'Congela mais devagar'},
+      boots:{name:'👢 Botas',desc:'Anda mais rápido'}
+    },
+    toasts:{
+      zoneCleared:'✅ Zona "{0}" limpa! +${1}', snowDumped:'💰 Neve descarregada: +${0}',
+      warmed:'🔥 Aquecido no fogão', roof:'🏢 Você está no telhado', down:'🚪 Desceu',
+      upgrade:'✅ Melhoria comprada!', frozen:'💀 Congelou! Todo progresso perdido...',
+      backpackFull:'🎒 Mochila cheia! Vá ao fogão',
+      noJump:'💨 Sem energia para pular!',
+      boulder:'🧊 Bloco! +{0} neve na mochila',
+      multi:'🌨️ {0} montes (+{1} neve)!', car:'🚗 Carro limpo! +$15'
+    },
+    prompts:{dump:'Descarregar neve ({0}) → ${1}', warm:'Aquecer no fogão', up:'Subir ao telhado', down:'Descer'},
+    loading:['Verificando inventário','Acendendo fogões','Limpando pás','Checando clima','Iniciando turno'],
+    loadTitle:'Iniciando turno...', max:'MAX', buy:'Comprar',
+    fogLabels:['Muito longe','Longe','Médio','Perto','Muito perto'],
+    qualityLabels:['Baixa','Média','Alta','Ultra'],
+    confirmNewGame:'Iniciar novo jogo? Todo progresso será perdido.',
+    noSave:'Sem salvamento'
+  },
+  pl: {
+    season:'ZIMA 2026', title:'Odśnieżanie<br/><span>podwórka</span>',
+    desc:'Pełna zimowa zmiana (~1 godz.): odśnieżaj głęboki śnieg z podwórek, samochodów i dachów bloków. Ogrzej się przy piecu. Postęp zapisuje się automatycznie.',
+    start:'▶ Rozpocznij zmianę', continue:'Kontynuuj', best:'Najlepszy wynik: {0}% miasta',
+    controls:'WASD — chodź · Shift — bieg · Space — skok · LPM — machaj łopatą · E — interakcja · U — sklep · ESC — pauza',
+    city:'Miasto:', zones:'Strefy:', cash:'💰 Pieniądze', snow:'🎒 Śnieg', shop:'Sklep (U)',
+    warmth:'CIEPŁO', sprint:'SPRINT',
+    shopTitle:'🛒 Sklep ulepszeń', shopSub:'Ulepszaj sprzęt, by pracować szybciej',
+    pause:'⏸ Pauza', pauseSub:'Gra wstrzymana. Śnieg i ciepło czekają na twój powrót.',
+    resume:'▶ Wznów grę', settings:'⚙ Ustawienia', newGame:'🔄 Nowa gra', toMenu:'🏠 Wyjdź do menu',
+    settingsTitle:'⚙ Ustawienia', langGroup:'Język', langLabel:'🌐 Język interfejsu',
+    controlGroup:'Sterowanie', sensLabel:'🖱 Czułość myszy',
+    soundGroup:'Dźwięk', volLabel:'🔊 Głośność główna', sfxLabel:'🎵 Efekty',
+    graphicsGroup:'Grafika', fogLabel:'🌫 Zasięg mgły', qualityLabel:'✨ Jakość cząsteczek',
+    back:'← Wstecz',
+    victory:'🏆 Miasto czyste!', victorySub:'Cała dzielnica wolna od śniegu. Szczęśliwego Nowego Roku!',
+    time:'Czas', earned:'Zarobiono', zonesCleared:'Strefy czyste', snowCleared:'Śnieg usunięty', restart:'Graj ponownie',
+    tasks:{
+      courtyard:{title:'Centralne podwórko',hint:'Odśnież centralne podwórko'},
+      cars_west:{title:'Samochody i aleja zachodnia',hint:'Oczyść samochody ze śniegu'},
+      east_entry:{title:'Wejście do domu nr 3',hint:'Odblokuj wejście do wschodniego 5-piętrowca'},
+      ne_yard:{title:'Podwórko domu nr 4',hint:'Idź za dom nr 1 do nowego 9-piętrowca'},
+      path_south:{title:'Ścieżka południowa',hint:'Przetnij drogę na południe'},
+      roof_1:{title:'Dach domu nr 1',hint:'Wejdź po schodach i odśnież dach'},
+      roof_2:{title:'Dach domu nr 2',hint:'Największy dach — najwyższa zapłata!'},
+      alley_north:{title:'Aleja północna',hint:'Oczyść drogę między północnymi domami'},
+      alley_east:{title:'Aleja wschodnia',hint:'Idź do wschodnich domów'},
+      alley_west:{title:'Aleja zachodnia',hint:'Idź do zachodnich domów'},
+      around_stove:{title:'Wokół pieca',hint:'Strefa przy centralnym piecu'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Ostra łopata',desc:'Szybciej odśnieża'},
+      shovelWidth:{name:'📏 Szerokie ostrze',desc:'Zwiększa zasięg łopaty'},
+      backpack:{name:'🎒 Plecak',desc:'Więcej śniegu przed rozładunkiem'},
+      jacket:{name:'🧥 Kurtka',desc:'Wolniej marzniesz'},
+      boots:{name:'👢 Buty',desc:'Szybciej chodzisz'}
+    },
+    toasts:{
+      zoneCleared:'✅ Strefa "{0}" czysta! +${1}', snowDumped:'💰 Śnieg zrzucony: +${0}',
+      warmed:'🔥 Ogrzałeś się przy piecu', roof:'🏢 Jesteś na dachu', down:'🚪 Zszedłeś',
+      upgrade:'✅ Ulepszenie kupione!', frozen:'💀 Zamarzłeś! Cały postęp stracony...',
+      backpackFull:'🎒 Plecak pełny! Idź do pieca',
+      noJump:'💨 Brak sił na skok!',
+      boulder:'🧊 Bryła! +{0} śniegu w plecaku',
+      multi:'🌨️ {0} zasp (+{1} śniegu)!', car:'🚗 Samochód czysty! +$15'
+    },
+    prompts:{dump:'Zrzuć śnieg ({0}) → ${1}', warm:'Ogrzej się przy piecu', up:'Wejdź na dach', down:'Zejdź'},
+    loading:['Sprawdzanie ekwipunku','Rozpalanie pieców','Czyszczenie łopat','Pogoda','Rozpoczęcie zmiany'],
+    loadTitle:'Rozpoczęcie zmiany...', max:'MAX', buy:'Kup',
+    fogLabels:['Bardzo daleko','Daleko','Średnio','Blisko','Bardzo blisko'],
+    qualityLabels:['Niska','Średnia','Wysoka','Ultra'],
+    confirmNewGame:'Rozpocząć nową grę? Cały postęp zostanie utracony.',
+    noSave:'Brak zapisu'
+  },
+  tr: {
+    season:'KIŞ 2026', title:'Kar küreme<br/><span>avlu</span>',
+    desc:'Tam kış vardiyası (~1 saat): avlulardan, arabalardan ve bina çatılarından kalın karı temizle. Sobada ısın. İlerleme otomatik kaydedilir.',
+    start:'▶ Vardiyaya başla', continue:'Devam et', best:'En iyi sonuç: {0}% şehir',
+    controls:'WASD — yürü · Shift — koş · Boşluk — zıpla · Sol tık — kürek · E — etkileşim · U — dükkan · ESC — duraklat',
+    city:'Şehir:', zones:'Bölgeler:', cash:'💰 Para', snow:'🎒 Kar', shop:'Dükkan (U)',
+    warmth:'SICAKLIK', sprint:'DEPAR',
+    shopTitle:'🛒 Yükseltme dükkanı', shopSub:'Ekipmanını yükselt',
+    pause:'⏸ Duraklat', pauseSub:'Oyun duraklatıldı. Kar ve sıcaklık dönüşünü bekliyor.',
+    resume:'▶ Devam et', settings:'⚙ Ayarlar', newGame:'🔄 Yeni oyun', toMenu:'🏠 Ana menüye çık',
+    settingsTitle:'⚙ Ayarlar', langGroup:'Dil', langLabel:'🌐 Arayüz dili',
+    controlGroup:'Kontroller', sensLabel:'🖱 Fare hassasiyeti',
+    soundGroup:'Ses', volLabel:'🔊 Ana ses', sfxLabel:'🎵 Efektler',
+    graphicsGroup:'Grafik', fogLabel:'🌫 Sis mesafesi', qualityLabel:'✨ Parçacık kalitesi',
+    back:'← Geri',
+    victory:'🏆 Şehir temiz!', victorySub:'Tüm bölge kardan kurtuldu. Mutlu Yıllar!',
+    time:'Süre', earned:'Kazanılan', zonesCleared:'Temiz bölge', snowCleared:'Kaldırılan kar', restart:'Tekrar oyna',
+    tasks:{
+      courtyard:{title:'Merkezi avlu',hint:'Merkezi avludaki karı temizle'},
+      cars_west:{title:'Arabalar ve batı cadde',hint:'Arabaların üzerindeki karı temizle'},
+      east_entry:{title:'Bina 3 girişi',hint:'Doğu 5 katlı binanın girişini aç'},
+      ne_yard:{title:'Bina 4 avlusu',hint:'Bina 1\'in arkasındaki yeni 9 katlıya git'},
+      path_south:{title:'Güney yolu',hint:'Güneye giden yolu aç'},
+      roof_1:{title:'Bina 1 çatısı',hint:'Merdivenlerden çık ve çatıdan karı küre'},
+      roof_2:{title:'Bina 2 çatısı',hint:'En büyük çatı — en yüksek ödeme!'},
+      alley_north:{title:'Kuzey cadde',hint:'Kuzey binalar arasındaki yolu temizle'},
+      alley_east:{title:'Doğu cadde',hint:'Doğu binalarına git'},
+      alley_west:{title:'Batı cadde',hint:'Batı binalarına git'},
+      around_stove:{title:'Soba çevresi',hint:'Merkezi soba yakınındaki bölge'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 Keskin kürek',desc:'Daha hızlı kar temizler'},
+      shovelWidth:{name:'📏 Geniş bıçak',desc:'Kürek yarıçapını artırır'},
+      backpack:{name:'🎒 Sırt çantası',desc:'Boşaltmadan önce daha fazla kar'},
+      jacket:{name:'🧥 Ceket',desc:'Daha yavaş donarsın'},
+      boots:{name:'👢 Bot',desc:'Daha hızlı yürürsün'}
+    },
+    toasts:{
+      zoneCleared:'✅ Bölge "{0}" temiz! +${1}', snowDumped:'💰 Kar boşaltıldı: +${0}',
+      warmed:'🔥 Sobada ısındın', roof:'🏢 Çattasın', down:'🚪 Aşağı indin',
+      upgrade:'✅ Yükseltme alındı!', frozen:'💀 Donarak öldün! Tüm ilerleme kayboldu...',
+      backpackFull:'🎒 Çanta dolu! Sobaya git',
+      noJump:'💨 Zıplamak için enerji yok!',
+      boulder:'🧊 Kütle! +{0} kar çantada',
+      multi:'🌨️ {0} yığın (+{1} kar)!', car:'🚗 Araba temiz! +$15'
+    },
+    prompts:{dump:'Kar boşalt ({0}) → ${1}', warm:'Sobada ısın', up:'Çatıya çık', down:'Aşağı in'},
+    loading:['Envanter kontrol','Sobaları yakma','Kürek temizleme','Hava durumu','Vardiya başlıyor'],
+    loadTitle:'Vardiya başlıyor...', max:'MAX', buy:'Al',
+    fogLabels:['Çok uzak','Uzak','Orta','Yakın','Çok yakın'],
+    qualityLabels:['Düşük','Orta','Yüksek','Ultra'],
+    confirmNewGame:'Yeni oyun başlat? Tüm ilerleme sıfırlanacak.',
+    noSave:'Kayıt yok'
+  },
+  ja: {
+    season:'冬 2026', title:'除雪作業<br/><span>中庭で</span>',
+    desc:'完全な冬シフト（約1時間）：中庭、車、アパートの屋根から深い雪を除く。ストーブで暖まる。進行は自動保存されます。',
+    start:'▶ シフト開始', continue:'続ける', best:'最高記録：{0}% の街',
+    controls:'WASD — 歩く · Shift — 走る · Space — ジャンプ · 左クリック — シャベル · E — 操作 · U — ショップ · ESC — 一時停止',
+    city:'街：', zones:'ゾーン：', cash:'💰 お金', snow:'🎒 雪', shop:'ショップ (U)',
+    warmth:'暖かさ', sprint:'ダッシュ',
+    shopTitle:'🛒 アップグレードショップ', shopSub:'装備をアップグレード',
+    pause:'⏸ 一時停止', pauseSub:'ゲーム一時停止中。',
+    resume:'▶ 再開', settings:'⚙ 設定', newGame:'🔄 新しいゲーム', toMenu:'🏠 メインメニューへ',
+    settingsTitle:'⚙ 設定', langGroup:'言語', langLabel:'🌐 言語',
+    controlGroup:'操作', sensLabel:'🖱 マウス感度',
+    soundGroup:'サウンド', volLabel:'🔊 メイン音量', sfxLabel:'🎵 効果音',
+    graphicsGroup:'グラフィック', fogLabel:'🌫 霧の距離', qualityLabel:'✨ パーティクル品質',
+    back:'← 戻る',
+    victory:'🏆 街が綺麗に！', victorySub:'地域全体の雪がなくなりました。新年おめでとう！',
+    time:'時間', earned:'獲得', zonesCleared:'クリアゾーン', snowCleared:'除雪量', restart:'もう一度',
+    tasks:{
+      courtyard:{title:'中央中庭',hint:'中央中庭の雪を除く'},
+      cars_west:{title:'車と西の通路',hint:'車の雪を除く'},
+      east_entry:{title:'3号棟入口',hint:'東の5階建ての入口を解放'},
+      ne_yard:{title:'4号棟中庭',hint:'1号棟の後ろの新しい9階建てへ'},
+      path_south:{title:'南の小道',hint:'南への道を開く'},
+      roof_1:{title:'1号棟の屋根',hint:'階段を上がり屋根を除雪'},
+      roof_2:{title:'2号棟の屋根',hint:'最大の屋根 — 最高報酬！'},
+      alley_north:{title:'北の通路',hint:'北の建物の間の道を除雪'},
+      alley_east:{title:'東の通路',hint:'東の建物へ'},
+      alley_west:{title:'西の通路',hint:'西の建物へ'},
+      around_stove:{title:'ストーブの周り',hint:'中央ストーブ近くのゾーン'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 鋭いシャベル',desc:'より速く除雪'},
+      shovelWidth:{name:'📏 広い刃',desc:'シャベルの範囲拡大'},
+      backpack:{name:'🎒 リュック',desc:'降ろす前に多くの雪'},
+      jacket:{name:'🧥 ジャケット',desc:'凍るのが遅い'},
+      boots:{name:'👢 ブーツ',desc:'速く歩く'}
+    },
+    toasts:{
+      zoneCleared:'✅ ゾーン「{0}」クリア！ +${1}', snowDumped:'💰 雪を降ろした：+${0}',
+      warmed:'🔥 ストーブで暖まった', roof:'🏢 屋根にいる', down:'🚪 降りた',
+      upgrade:'✅ アップグレード購入！', frozen:'💀 凍死した！すべての進行が失われた...',
+      backpackFull:'🎒 リュック満杯！ストーブへ',
+      noJump:'💨 ジャンプするスタミナがない！',
+      boulder:'🧊 岩！ +{0} 雪をリュックに',
+      multi:'🌨️ {0} 山 (+{1} 雪)！', car:'🚗 車クリア！ +$15'
+    },
+    prompts:{dump:'雪を降ろす ({0}) → ${1}', warm:'ストーブで暖まる', up:'屋根に登る', down:'降りる'},
+    loading:['荷物の確認','ストーブ点火','シャベル掃除','天気予報','シフト開始'],
+    loadTitle:'シフト開始...', max:'最大', buy:'購入',
+    fogLabels:['非常に遠い','遠い','中程度','近い','非常に近い'],
+    qualityLabels:['低い','中','高い','ウルトラ'],
+    confirmNewGame:'新しいゲームを開始？すべての進行がリセットされます。',
+    noSave:'セーブデータなし'
+  },
+  ko: {
+    season:'겨울 2026', title:'눈 치우기<br/><span>마당에서</span>',
+    desc:'완전한 겨울 근무 (~1시간): 마당, 차, 아파트 지붕에서 깊은 눈을 치우세요. 난로에서 몸을 녹이세요. 진행 상황은 자동 저장됩니다.',
+    start:'▶ 근무 시작', continue:'계속', best:'최고 기록: {0}% 도시',
+    controls:'WASD — 걷기 · Shift — 달리기 · Space — 점프 · 왼쪽 클릭 — 삽질 · E — 상호작용 · U — 상점 · ESC — 일시정지',
+    city:'도시:', zones:'구역:', cash:'💰 돈', snow:'🎒 눈', shop:'상점 (U)',
+    warmth:'온기', sprint:'스프린트',
+    shopTitle:'🛒 업그레이드 상점', shopSub:'장비를 업그레이드하세요',
+    pause:'⏸ 일시정지', pauseSub:'게임이 일시정지되었습니다.',
+    resume:'▶ 계속하기', settings:'⚙ 설정', newGame:'🔄 새 게임', toMenu:'🏠 메인 메뉴로',
+    settingsTitle:'⚙ 설정', langGroup:'언어', langLabel:'🌐 인터페이스 언어',
+    controlGroup:'조작', sensLabel:'🖱 마우스 감도',
+    soundGroup:'소리', volLabel:'🔊 마스터 볼륨', sfxLabel:'🎵 효과음',
+    graphicsGroup:'그래픽', fogLabel:'🌫 안개 거리', qualityLabel:'✨ 파티클 품질',
+    back:'← 뒤로',
+    victory:'🏆 도시 청소 완료!', victorySub:'전체 지역이 눈에서 해방되었습니다. 새해 복 많이 받으세요!',
+    time:'시간', earned:'수익', zonesCleared:'청소 구역', snowCleared:'치운 눈', restart:'다시 플레이',
+    tasks:{
+      courtyard:{title:'중앙 마당',hint:'중앙 마당의 눈을 치우세요'},
+      cars_west:{title:'차량과 서쪽 통로',hint:'차의 눈을 치우세요'},
+      east_entry:{title:'3동 입구',hint:'동쪽 5층 건물 입구를 해제'},
+      ne_yard:{title:'4동 마당',hint:'1동 뒤의 새 9층 건물로'},
+      path_south:{title:'남쪽 길',hint:'남쪽으로 길을 내세요'},
+      roof_1:{title:'1동 지붕',hint:'계단을 올라 지붕의 눈을 치우세요'},
+      roof_2:{title:'2동 지붕',hint:'가장 큰 지붕 — 최고 보상!'},
+      alley_north:{title:'북쪽 통로',hint:'북쪽 건물 사이의 길을 치우세요'},
+      alley_east:{title:'동쪽 통로',hint:'동쪽 건물로'},
+      alley_west:{title:'서쪽 통로',hint:'서쪽 건물로'},
+      around_stove:{title:'난로 주변',hint:'중앙 난로 근처 구역'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 날카로운 삽',desc:'더 빨리 눈을 치움'},
+      shovelWidth:{name:'📏 넓은 날',desc:'삽 반경 증가'},
+      backpack:{name:'🎒 배낭',desc:'내리기 전에 더 많은 눈'},
+      jacket:{name:'🧥 재킷',desc:'더 천천히 얼어붙음'},
+      boots:{name:'👢 부츠',desc:'더 빨리 걸음'}
+    },
+    toasts:{
+      zoneCleared:'✅ 구역 "{0}" 청소 완료! +${1}', snowDumped:'💰 눈 내림: +${0}',
+      warmed:'🔥 난로에서 몸을 녹임', roof:'🏢 지붕에 있음', down:'🚪 내려감',
+      upgrade:'✅ 업그레이드 구매!', frozen:'💀 얼어 죽었습니다! 모든 진행 손실...',
+      backpackFull:'🎒 배낭이 가득 참! 난로로 가세요',
+      noJump:'💨 점프할 스태미나가 없음!',
+      boulder:'🧊 바위! +{0} 눈이 배낭에',
+      multi:'🌨️ {0} 더미 (+{1} 눈)!', car:'🚗 차 청소! +$15'
+    },
+    prompts:{dump:'눈 내리기 ({0}) → ${1}', warm:'난로에서 몸을 녹이기', up:'지붕으로 오르기', down:'내려가기'},
+    loading:['소지품 확인','난로 피우기','삽 청소','일기 예보','근무 시작'],
+    loadTitle:'근무 시작...', max:'최대', buy:'구매',
+    fogLabels:['매우 먼','먼','중간','가까운','매우 가까운'],
+    qualityLabels:['낮음','중간','높음','울트라'],
+    confirmNewGame:'새 게임을 시작하시겠습니까? 모든 진행이 초기화됩니다.',
+    noSave:'저장 없음'
+  },
+  zh: {
+    season:'冬季 2026', title:'扫雪<br/><span>院子里</span>',
+    desc:'完整的冬季轮班（约1小时）：清除院子、汽车和公寓屋顶的厚雪。在炉子旁取暖。进度自动保存。',
+    start:'▶ 开始轮班', continue:'继续', best:'最佳记录：{0}% 城市',
+    controls:'WASD — 走 · Shift — 跑 · Space — 跳 · 左键 — 挥铲 · E — 互动 · U — 商店 · ESC — 暂停',
+    city:'城市：', zones:'区域：', cash:'💰 金钱', snow:'🎒 雪', shop:'商店 (U)',
+    warmth:'温暖', sprint:'冲刺',
+    shopTitle:'🛒 升级商店', shopSub:'升级装备以更快更久地工作',
+    pause:'⏸ 暂停', pauseSub:'游戏暂停。雪和温暖等待你回来。',
+    resume:'▶ 继续游戏', settings:'⚙ 设置', newGame:'🔄 新游戏', toMenu:'🏠 返回主菜单',
+    settingsTitle:'⚙ 设置', langGroup:'语言', langLabel:'🌐 界面语言',
+    controlGroup:'控制', sensLabel:'🖱 鼠标灵敏度',
+    soundGroup:'声音', volLabel:'🔊 主音量', sfxLabel:'🎵 音效',
+    graphicsGroup:'图形', fogLabel:'🌫 雾距离', qualityLabel:'✨ 粒子质量',
+    back:'← 返回',
+    victory:'🏆 城市清理完成！', victorySub:'整个区域已无雪。新年快乐！',
+    time:'时间', earned:'赚取', zonesCleared:'清理区域', snowCleared:'清除的雪', restart:'再玩一次',
+    tasks:{
+      courtyard:{title:'中央院子',hint:'清理中央院子的雪'},
+      cars_west:{title:'汽车和西巷',hint:'清理汽车上的雪'},
+      east_entry:{title:'3号楼入口',hint:'解放东边5层楼入口'},
+      ne_yard:{title:'4号楼院子',hint:'绕到1号楼后的新9层楼'},
+      path_south:{title:'南小路',hint:'开辟向南的路'},
+      roof_1:{title:'1号楼屋顶',hint:'爬楼梯清理屋顶的雪'},
+      roof_2:{title:'2号楼屋顶',hint:'最大的屋顶 — 最高报酬！'},
+      alley_north:{title:'北巷',hint:'清理北楼之间的路'},
+      alley_east:{title:'东巷',hint:'去东边的楼'},
+      alley_west:{title:'西巷',hint:'去西边的楼'},
+      around_stove:{title:'炉子周围',hint:'中央炉子附近的区域'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 锋利铲子',desc:'更快清雪'},
+      shovelWidth:{name:'📏 宽铲',desc:'增加铲子半径'},
+      backpack:{name:'🎒 背包',desc:'卸货前装更多雪'},
+      jacket:{name:'🧥 夹克',desc:'更慢冻僵'},
+      boots:{name:'👢 靴子',desc:'走得更快'}
+    },
+    toasts:{
+      zoneCleared:'✅ 区域"{0}"已清理！ +${1}', snowDumped:'💰 卸雪：+${0}',
+      warmed:'🔥 在炉子旁取暖', roof:'🏢 你在屋顶上', down:'🚪 下来了',
+      upgrade:'✅ 升级已购买！', frozen:'💀 你冻死了！所有进度丢失...',
+      backpackFull:'🎒 背包满！去炉子卸雪',
+      noJump:'💨 没有体力跳！等待恢复',
+      boulder:'🧊 巨石！ +{0} 雪入背包',
+      multi:'🌨️ {0} 堆 (+{1} 雪)！', car:'🚗 车清理！ +$15'
+    },
+    prompts:{dump:'卸雪 ({0}) → ${1}', warm:'在炉子旁取暖', up:'上屋顶', down:'下楼'},
+    loading:['检查装备','点燃炉子','清理铲子','查看天气','开始轮班'],
+    loadTitle:'开始轮班...', max:'最大', buy:'购买',
+    fogLabels:['非常远','远','中','近','非常近'],
+    qualityLabels:['低','中','高','超高'],
+    confirmNewGame:'开始新游戏？所有进度将被重置。',
+    noSave:'没有存档'
+  },
+  hi: {
+    season:'सर्दी 2026', title:'बर्फ हटाना<br/><span>आंगन में</span>',
+    desc:'पूरी सर्दी पाली (~1 घंटा): आंगनों, कारों और अपार्टमेंट की छतों से गहरी बर्फ हटाएं। स्टोव पर गर्म हों। प्रगति स्वचालित रूप से सहेजी जाती है।',
+    start:'▶ पाली शुरू करें', continue:'जारी रखें', best:'सर्वश्रेष्ठ: {0}% शहर',
+    controls:'WASD — चलें · Shift — दौड़ें · Space — कूदें · बायां क्लिक — फावड़ा · E — इंटरैक्ट · U — दुकान · ESC — रोकें',
+    city:'शहर:', zones:'क्षेत्र:', cash:'💰 पैसा', snow:'🎒 बर्फ', shop:'दुकान (U)',
+    warmth:'गर्मी', sprint:'स्पिरिंट',
+    shopTitle:'🛒 अपग्रेड दुकान', shopSub:'अपना उपकरण अपग्रेड करें',
+    pause:'⏸ रुकें', pauseSub:'खेल रुका हुआ है।',
+    resume:'▶ जारी रखें', settings:'⚙ सेटिंग्स', newGame:'🔄 नया खेल', toMenu:'🏠 मुख्य मेनू में',
+    settingsTitle:'⚙ सेटिंग्स', langGroup:'भाषा', langLabel:'🌐 इंटरफ़ेस भाषा',
+    controlGroup:'नियंत्रण', sensLabel:'🖱 माउस संवेदनशीलता',
+    soundGroup:'ध्वनि', volLabel:'🔊 मुख्य वॉल्यूम', sfxLabel:'🎵 प्रभाव',
+    graphicsGroup:'ग्राफ़िक्स', fogLabel:'🌫 कोहरा दूरी', qualityLabel:'✨ कण गुणवत्ता',
+    back:'← वापस',
+    victory:'🏆 शहर साफ!', victorySub:'पूरा क्षेत्र बर्फ से मुक्त। नया साल मुबारक!',
+    time:'समय', earned:'कमाया', zonesCleared:'साफ क्षेत्र', snowCleared:'हटाई बर्फ', restart:'फिर से खेलें',
+    tasks:{
+      courtyard:{title:'केंद्रीय आंगन',hint:'केंद्रीय आंगन से बर्फ हटाएं'},
+      cars_west:{title:'कारें और पश्चिम गली',hint:'कारों से बर्फ हटाएं'},
+      east_entry:{title:'इमारत #3 प्रवेश',hint:'पूर्वी 5 मंजिल का प्रवेश खोलें'},
+      ne_yard:{title:'इमारत #4 आंगन',hint:'इमारत #1 के पीछे नई 9 मंजिल तक जाएं'},
+      path_south:{title:'दक्षिण पथ',hint:'दक्षिण की ओर रास्ता खोलें'},
+      roof_1:{title:'इमारत #1 छत',hint:'सीढ़ियां चढ़ें और छत से बर्फ हटाएं'},
+      roof_2:{title:'इमारत #2 छत',hint:'सबसे बड़ी छत — सबसे अधिक भुगतान!'},
+      alley_north:{title:'उत्तर गली',hint:'उत्तरी इमारतों के बीच रास्ता साफ करें'},
+      alley_east:{title:'पूर्व गली',hint:'पूर्वी इमारतों तक जाएं'},
+      alley_west:{title:'पश्चिम गली',hint:'पश्चिमी इमारतों तक जाएं'},
+      around_stove:{title:'स्टोव के चारों ओर',hint:'केंद्रीय स्टोव के पास क्षेत्र'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 तेज फावड़ा',desc:'तेजी से बर्फ हटाता है'},
+      shovelWidth:{name:'📏 चौड़ी ब्लेड',desc:'फावड़ा त्रिज्या बढ़ाता है'},
+      backpack:{name:'🎒 बैग',desc:'उतारने से पहले अधिक बर्फ'},
+      jacket:{name:'🧥 जैकेट',desc:'धीरे जमते हैं'},
+      boots:{name:'👢 बूट',desc:'तेज चलते हैं'}
+    },
+    toasts:{
+      zoneCleared:'✅ क्षेत्र "{0}" साफ! +${1}', snowDumped:'💰 बर्फ उतारी: +${0}',
+      warmed:'🔥 स्टोव पर गर्म हुए', roof:'🏢 आप छत पर हैं', down:'🚪 नीचे उतरे',
+      upgrade:'✅ अपग्रेड खरीदा!', frozen:'💀 आप जम गए! सब प्रगति खो गई...',
+      backpackFull:'🎒 बैग भरा! स्टोव पर जाएं',
+      noJump:'💨 कूदने की शक्ति नहीं!',
+      boulder:'🧊 पत्थर! +{0} बर्फ बैग में',
+      multi:'🌨️ {0} ढेर (+{1} बर्फ)!', car:'🚗 कार साफ! +$15'
+    },
+    prompts:{dump:'बर्फ उतारें ({0}) → ${1}', warm:'स्टोव पर गर्म हों', up:'छत पर चढ़ें', down:'नीचे उतरें'},
+    loading:['सामान जांच','स्टोव जलाना','फावड़ा साफ करना','मौसम','पाली शुरू'],
+    loadTitle:'पाली शुरू...', max:'अधिकतम', buy:'खरीदें',
+    fogLabels:['बहुत दूर','दूर','मध्यम','करीब','बहुत करीब'],
+    qualityLabels:['कम','मध्यम','उच्च','अल्ट्रा'],
+    confirmNewGame:'नया खेल शुरू करें? सब प्रगति रीसेट होगी।',
+    noSave:'कोई सहेजा नहीं'
+  },
+  ar: {
+    season:'شتاء 2026', title:'إزالة الثلج<br/><span>في الفناء</span>',
+    desc:'مناوبة شتوية كاملة (~1 ساعة): أزل الثلج العميق من الأفنية والسيارات وأسطح المباني. ادْفَأ بالقرب من الموقد. يتم حفظ التقدم تلقائيًا.',
+    start:'▶ ابدأ المناوبة', continue:'متابعة', best:'أفضل نتيجة: {0}% من المدينة',
+    controls:'WASD — امشِ · Shift — اركض · Space — اقفز · النقر الأيسر — المجرفة · E — تفاعل · U — المتجر · ESC — إيقاف',
+    city:'المدينة:', zones:'المناطق:', cash:'💰 المال', snow:'🎒 الثلج', shop:'المتجر (U)',
+    warmth:'الدفء', sprint:'الاندفاع',
+    shopTitle:'🛒 متجر الترقيات', shopSub:'قم بترقية معداتك',
+    pause:'⏸ إيقاف', pauseSub:'اللعبة متوقفة.',
+    resume:'▶ استئناف', settings:'⚙ الإعدادات', newGame:'🔄 لعبة جديدة', toMenu:'🏠 الخروج للقائمة',
+    settingsTitle:'⚙ الإعدادات', langGroup:'اللغة', langLabel:'🌐 لغة الواجهة',
+    controlGroup:'التحكم', sensLabel:'🖱 حساسية الماوس',
+    soundGroup:'الصوت', volLabel:'🔊 الصوت الرئيسي', sfxLabel:'🎵 التأثيرات',
+    graphicsGroup:'الرسومات', fogLabel:'🌫 مسافة الضباب', qualityLabel:'✨ جودة الجزيئات',
+    back:'← رجوع',
+    victory:'🏆 المدينة نظيفة!', victorySub:'المنطقة بأكملها خالية من الثلج. سنة جديدة سعيدة!',
+    time:'الوقت', earned:'المكسب', zonesCleared:'المناطق النظيفة', snowCleared:'الثلج المزال', restart:'العب مرة أخرى',
+    tasks:{
+      courtyard:{title:'الفناء المركزي',hint:'أزل الثلج من الفناء المركزي'},
+      cars_west:{title:'السيارات والممر الغربي',hint:'أزل الثلج من السيارات'},
+      east_entry:{title:'مدخل المبنى 3',hint:'افتح مدخل المبنى الشرقي المكون من 5 طوابق'},
+      ne_yard:{title:'فناء المبنى 4',hint:'اذهب خلف المبنى 1 إلى المبنى الجديد المكون من 9 طوابق'},
+      path_south:{title:'الممر الجنوبي',hint:'افتح الطريق جنوبًا'},
+      roof_1:{title:'سطح المبنى 1',hint:'اصعد الدرج ونظف السطح'},
+      roof_2:{title:'سطح المبنى 2',hint:'أكبر سطح — أعلى أجر!'},
+      alley_north:{title:'الممر الشمالي',hint:'نظف الطريق بين المباني الشمالية'},
+      alley_east:{title:'الممر الشرقي',hint:'اذهب إلى المباني الشرقية'},
+      alley_west:{title:'الممر الغربي',hint:'اذهب إلى المباني الغربية'},
+      around_stove:{title:'حول الموقد',hint:'المنطقة بالقرب من الموقد المركزي'}
+    },
+    upgrades:{
+      shovel:{name:'🪣 مجرفة حادة',desc:'تنظف الثلج أسرع'},
+      shovelWidth:{name:'📏 نصل عريض',desc:'يزيد نصف قطر المجرفة'},
+      backpack:{name:'🎒 حقيبة',desc:'المزيد من الثلج قبل التفريغ'},
+      jacket:{name:'🧥 سترة',desc:'تتجمد ببطء'},
+      boots:{name:'👢 أحذية',desc:'تمشي أسرع'}
+    },
+    toasts:{
+      zoneCleared:'✅ المنطقة "{0}" نظيفة! +${1}', snowDumped:'💰 تم تفريغ الثلج: +${0}',
+      warmed:'🔥 دفأت بالقرب من الموقد', roof:'🏢 أنت على السطح', down:'🚪 نزلت',
+      upgrade:'✅ تم شراء الترقية!', frozen:'💀 تجمدت حتى الموت! فقد كل التقدم...',
+      backpackFull:'🎒 الحقيبة ممتلئة! اذهب إلى الموقد',
+      noJump:'💨 لا طاقة للقفز!',
+      boulder:'🧊 صخرة! +{0} ثلج في الحقيبة',
+      multi:'🌨️ {0} أكوام (+{1} ثلج)!', car:'🚗 سيارة نظيفة! +$15'
+    },
+    prompts:{dump:'تفريغ الثلج ({0}) → ${1}', warm:'الدفء عند الموقد', up:'اصعد للسطح', down:'انزل'},
+    loading:['فحص المعدات','إشعال المواقد','تنظيف المجارف','الطقس','بدء المناوبة'],
+    loadTitle:'بدء المناوبة...', max:'أقصى', buy:'شراء',
+    fogLabels:['بعيد جدًا','بعيد','متوسط','قريب','قريب جدًا'],
+    qualityLabels:['منخفض','متوسط','عالي','فائق'],
+    confirmNewGame:'بدء لعبة جديدة؟ سيتم إعادة تعيين كل التقدم.',
+    noSave:'لا يوجد حفظ'
+  }
+};
+
+// ============ СИСТЕМА ЛОКАЛИЗАЦИИ ============
+const LANG_STORAGE_KEY = 'snowyard_lang_v1';
+
+function loadLang() {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved && LANGUAGES[saved]) return saved;
+  } catch(e){}
+  // Автоопределение по браузеру
+  const browserLang = (navigator.language || 'ru').slice(0, 2).toLowerCase();
+  if (LANGUAGES[browserLang]) return browserLang;
+  return 'ru';
+}
+
+let currentLang = loadLang();
+
+function t(key) {
+  const lang = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+  const parts = key.split('.');
+  let val = lang;
+  for (const p of parts) {
+    if (val && typeof val === 'object' && p in val) val = val[p];
+    else return key;
+  }
+  return val;
+}
+
+function tf(key, ...args) {
+  let str = t(key);
+  if (typeof str !== 'string') return key;
+  args.forEach((a, i) => {
+    str = str.replace(`{${i}}`, a);
+  });
+  return str;
+}
+
+function saveLang(lang) {
+  currentLang = lang;
+  try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch(e){}
+  document.documentElement.lang = lang;
+  document.documentElement.dir = LANGUAGES[lang].dir || 'ltr';
+  applyLanguage();
+}
+
+function applyLanguage() {
+  // Главное меню
+  $('menuSeason').textContent = t('season');
+  $('menuTitle').innerHTML = t('title');
+  $('menuDesc').textContent = t('desc');
+  $('btnStart').textContent = t('start');
+  $('btnContinue').textContent = t('continue');
+  $('menuFooter').textContent = t('controls');
+  $('langCurrent').textContent = LANGUAGES[currentLang].name;
+  
+  // Лучший результат
+  const best = getBest();
+  if (best > 0) $('menuBest').textContent = tf('best', Math.round(best));
+  else $('menuBest').textContent = '';
+  
+  // Загрузка
+  $('loadTitle').textContent = t('loadTitle');
+  $('loadSub').textContent = t('loading')[0];
+  
+  // HUD
+  $('hudCityLabel').textContent = t('city');
+  $('hudZonesLabel').textContent = t('zones');
+  $('hudCashLabel').textContent = t('cash');
+  $('hudSnowLabel').textContent = t('snow');
+  $('btnShopText').textContent = t('shop');
+  $('warmthLbl').textContent = t('warmth');
+  $('staminaLbl').textContent = t('sprint');
+  $('hudControls').textContent = t('controls');
+  
+  // Магазин
+  $('shopTitle').textContent = t('shopTitle');
+  $('shopSub').textContent = t('shopSub');
+  
+  // Пауза
+  $('pauseTitle').textContent = t('pause');
+  $('pauseSub').textContent = t('pauseSub');
+  $('btnResume').textContent = t('resume');
+  $('btnSettings').textContent = t('settings');
+  $('btnNewGame').textContent = t('newGame');
+  $('btnToMenu').textContent = t('toMenu');
+  
+  // Настройки
+  $('settingsTitle').textContent = t('settingsTitle');
+  $('settingsLangGroup').textContent = t('langGroup');
+  $('settingsLangLabel').textContent = t('langLabel');
+  $('settingsControlGroup').textContent = t('controlGroup');
+  $('settingsSensLabel').textContent = t('sensLabel');
+  $('settingsSoundGroup').textContent = t('soundGroup');
+  $('settingsVolLabel').textContent = t('volLabel');
+  $('settingsSfxLabel').textContent = t('sfxLabel');
+  $('settingsGraphicsGroup').textContent = t('graphicsGroup');
+  $('settingsFogLabel').textContent = t('fogLabel');
+  $('settingsQualityLabel').textContent = t('qualityLabel');
+  $('btnSettingsBack').textContent = t('back');
+  
+  // Победа
+  $('victoryTitle').textContent = t('victory');
+  $('victorySub').textContent = t('victorySub');
+  $('vTimeLbl').textContent = t('time');
+  $('vEarnedLbl').textContent = t('earned');
+  $('vZonesLbl').textContent = t('zonesCleared');
+  $('vSnowLbl').textContent = t('snowCleared');
+  $('btnRestart').textContent = t('restart');
+  
+  // Обновить дропдаун языков
+  buildLangDropdown();
+  buildSettingsLangSelect();
+  
+  // Обновить магазин если открыт
+  if (state && state.mode === 'shop') renderShop();
+  
+  // Обновить HUD
+  if (typeof updateHUD === 'function') updateHUD();
+  
+  // Обновить баннер задания
+  if (typeof updateTaskBanner === 'function') updateTaskBanner();
+  
+  // Обновить промпт
+  if (typeof updatePrompt === 'function') updatePrompt();
+}
+
+function buildLangDropdown() {
+  const dropdown = $('langDropdown');
+  dropdown.innerHTML = '';
+  for (const code in LANGUAGES) {
+    const lang = LANGUAGES[code];
+    const opt = document.createElement('div');
+    opt.className = 'lang-option' + (code === currentLang ? ' active' : '');
+    opt.dataset.lang = code;
+    opt.innerHTML = `<span>${lang.name}</span><span class="lang-code">${lang.code}</span>`;
+    opt.addEventListener('click', () => {
+      saveLang(code);
+      dropdown.classList.remove('open');
+    });
+    dropdown.appendChild(opt);
+  }
+}
+
+function buildSettingsLangSelect() {
+  const select = $('settingsLangSelect');
+  select.innerHTML = '';
+  for (const code in LANGUAGES) {
+    const lang = LANGUAGES[code];
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = `${lang.name} (${lang.code})`;
+    if (code === currentLang) opt.selected = true;
+    select.appendChild(opt);
+  }
+}
+
+// ============ УТИЛИТЫ ============
+const $ = id => document.getElementById(id);
+const toast = (msg, dur = 2200) => {
+  const tEl = $('toast'); tEl.textContent = msg; tEl.classList.add('show');
+  clearTimeout(tEl._t); tEl._t = setTimeout(() => tEl.classList.remove('show'), dur);
+};
+const fmtTime = s => { const m = Math.floor(s/60), sec = Math.floor(s%60); return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`; };
+
+const SAVE_KEY = 'snowyard_save_v1';
+const BEST_KEY = 'snowyard_best_pct';
+const SETTINGS_KEY = 'snowyard_settings_v1';
+
+function saveGame(state) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){} }
+function loadGame() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch(e){} }
+function saveBest(pct) { try { const b = parseFloat(localStorage.getItem(BEST_KEY)||'0'); if (pct > b) localStorage.setItem(BEST_KEY, String(pct)); } catch(e){} }
+function getBest() { try { return parseFloat(localStorage.getItem(BEST_KEY)||'0'); } catch(e){ return 0; } }
+function saveSettings(s) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch(e){} }
+function loadSettings() {
+  try { const s = localStorage.getItem(SETTINGS_KEY); if (s) return JSON.parse(s); } catch(e){}
+  return { sensitivity: 1.0, volume: 80, sfx: 100, fog: 0.009, quality: 4500 };
+}
+
+const settings = loadSettings();
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('app').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x1a2847, settings.fog);
+
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 600);
+camera.rotation.order = 'YXZ';
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function makeTex(size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+const snowTex = (() => {
+  const t = makeTex(512, (ctx, s) => {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 40; i++) {
+      const x = Math.random()*s, y = Math.random()*s, r = 25 + Math.random()*50;
+      const gg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      gg.addColorStop(0, 'rgba(140,160,200,0.12)');
+      gg.addColorStop(1, 'rgba(140,160,200,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    }
+    for (let i = 0; i < 3000; i++) {
+      const x = Math.random()*s, y = Math.random()*s;
+      const v = 220 + Math.random()*35;
+      ctx.fillStyle = `rgba(${v},${v+5},${v+10},${0.3+Math.random()*0.4})`;
+      ctx.fillRect(x, y, 1, 1);
+    }
+    for (let i = 0; i < 600; i++) {
+      const x = Math.random()*s, y = Math.random()*s;
+      const r = 0.8 + Math.random()*1.8;
+      const a = 0.5 + Math.random()*0.5;
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    }
+    for (let i = 0; i < 120; i++) {
+      const x = Math.random()*s, y = Math.random()*s;
+      const gg = ctx.createRadialGradient(x, y, 0, x, y, 3);
+      gg.addColorStop(0, 'rgba(255,255,255,1)');
+      gg.addColorStop(0.4, 'rgba(230,240,255,0.6)');
+      gg.addColorStop(1, 'rgba(230,240,255,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(18, 18);
+  return t;
+})();
+
+const pileSnowTex = (() => {
+  const t = makeTex(256, (ctx, s) => {
+    const g = ctx.createRadialGradient(s/2, s/2, 0, s/2, s/2, s*.7);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.6, '#f0f5ff');
+    g.addColorStop(1, '#d8e2f2');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 20; i++) {
+      const x = Math.random()*s, y = Math.random()*s, r = 15 + Math.random()*30;
+      const gg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      gg.addColorStop(0, 'rgba(130,150,190,0.1)');
+      gg.addColorStop(1, 'rgba(130,150,190,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    }
+    for (let i = 0; i < 1500; i++) {
+      const x = Math.random()*s, y = Math.random()*s;
+      const v = 230 + Math.random()*25;
+      ctx.fillStyle = `rgba(${v},${v+3},${v+8},${0.3+Math.random()*0.4})`;
+      ctx.fillRect(x, y, 1, 1);
+    }
+    for (let i = 0; i < 300; i++) {
+      const x = Math.random()*s, y = Math.random()*s;
+      const r = 0.6 + Math.random()*1.4;
+      ctx.fillStyle = `rgba(255,255,255,${0.5+Math.random()*0.5})`;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    }
+    for (let i = 0; i < 60; i++) {
+      const x = Math.random()*s, y = Math.random()*s;
+      const gg = ctx.createRadialGradient(x, y, 0, x, y, 2.5);
+      gg.addColorStop(0, 'rgba(255,255,255,1)');
+      gg.addColorStop(0.5, 'rgba(220,235,255,0.5)');
+      gg.addColorStop(1, 'rgba(220,235,255,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI*2); ctx.fill();
+    }
+  });
+  return t;
+})();
+
+const snowBump = (() => {
+  const t = makeTex(256, (ctx, s) => {
+    ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 500; i++) {
+      const x = Math.random()*s, y = Math.random()*s, r = 2 + Math.random()*8;
+      const v = 100 + Math.random()*100;
+      const gg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      gg.addColorStop(0, `rgb(${v},${v},${v})`);
+      gg.addColorStop(1, 'rgba(128,128,128,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
+  return t;
+})();
+
+const brickTex = makeTex(512, (ctx, s) => {
+  ctx.fillStyle = '#6b3a2a'; ctx.fillRect(0, 0, s, s);
+  const bw = 64, bh = 28, gap = 3;
+  for (let y = 0; y < s; y += bh + gap) {
+    const off = (Math.floor(y/(bh+gap)) % 2) * (bw/2);
+    for (let x = -bw; x < s; x += bw + gap) {
+      const bx = x + off;
+      const r = 90+Math.random()*40, g = 50+Math.random()*25, b = 35+Math.random()*20;
+      ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.fillRect(bx, y, bw, bh);
+      for (let i = 0; i < 25; i++) {
+        ctx.fillStyle = `rgba(0,0,0,${Math.random()*.15})`;
+        ctx.fillRect(bx+Math.random()*bw, y+Math.random()*bh, 2, 2);
+      }
+    }
+  }
+});
+brickTex.wrapS = brickTex.wrapT = THREE.RepeatWrapping;
+
+const concreteTex = makeTex(512, (ctx, s) => {
+  ctx.fillStyle = '#8a8a92'; ctx.fillRect(0, 0, s, s);
+  for (let i = 0; i < 3000; i++) {
+    const v = 100+Math.random()*80;
+    ctx.fillStyle = `rgba(${v},${v},${v+10},${Math.random()*.4})`;
+    ctx.fillRect(Math.random()*s, Math.random()*s, 1+Math.random()*2, 1+Math.random()*2);
+  }
+});
+concreteTex.wrapS = concreteTex.wrapT = THREE.RepeatWrapping;
+
+const roofSnowTex = makeTex(256, (ctx, s) => {
+  ctx.fillStyle = '#f0f5ff'; ctx.fillRect(0, 0, s, s);
+  for (let i = 0; i < 200; i++) {
+    ctx.fillStyle = `rgba(180,200,230,${Math.random()*.3})`;
+    ctx.beginPath(); ctx.arc(Math.random()*s, Math.random()*s, 2+Math.random()*4, 0, Math.PI*2); ctx.fill();
+  }
+});
+
+const lampGlowTex = (() => {
+  const t = makeTex(256, (ctx, s) => {
+    ctx.clearRect(0, 0, s, s);
+    const cx = s/2, cy = s/2;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, s/2);
+    g.addColorStop(0, 'rgba(255, 230, 170, 1)');
+    g.addColorStop(0.15, 'rgba(255, 215, 140, 0.85)');
+    g.addColorStop(0.4, 'rgba(255, 195, 110, 0.4)');
+    g.addColorStop(0.7, 'rgba(255, 180, 100, 0.12)');
+    g.addColorStop(1, 'rgba(255, 170, 90, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+  });
+  return t;
+})();
+
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false,
+  uniforms: { uTime: { value: 0 } },
+  vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    varying vec3 vDir; uniform float uTime;
+    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float noise(vec2 p){vec2 i=floor(p),f=fract(p);float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));vec2 u=f*f*(3.-2.*f);return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p*=2.;a*=.5;}return v;}
+    void main(){
+      vec3 dir=normalize(vDir); float y=dir.y;
+      vec3 col=mix(vec3(.015,.03,.08),vec3(.04,.07,.18),smoothstep(-.1,.3,y));
+      col=mix(col,vec3(.008,.015,.06),smoothstep(.3,.9,y));
+      if(y>0.){vec2 uv=dir.xz/(y+.01)*80.;float s=step(.992,hash(floor(uv)));float tw=.6+.4*sin(uTime*2.+hash(floor(uv))*30.);col+=vec3(s*tw)*smoothstep(0.,.3,y);}
+      vec3 moonDir=normalize(vec3(-.6,.75,-.4));float md=dot(dir,moonDir);
+      col+=vec3(.95,.95,1.)*smoothstep(.9985,.9995,md);
+      col+=vec3(.4,.5,.8)*pow(max(0.,md),200.)*.6;
+      col+=vec3(.3,.4,.6)*pow(max(0.,md),20.)*.15;
+      if(y>.05){
+        float cy=smoothstep(.1,.4,y)*smoothstep(.9,.5,y);
+        vec2 uv=vec2(atan(dir.x,dir.z)*2.,y*3.);
+        float w1=fbm(uv*vec2(1.5,.8)+vec2(uTime*.05,uTime*.02));
+        float w2=fbm(uv*vec2(2.5,1.2)+vec2(-uTime*.08,uTime*.03));
+        float w3=fbm(uv*vec2(.8,2.)+vec2(uTime*.03,-uTime*.05));
+        float st=pow(sin(uv.x*8.+w1*4.+uTime*.2)*.5+.5,3.)*smoothstep(.2,.5,w2);
+        vec3 aG=vec3(.2,1.,.5),aT=vec3(.3,.9,.9),aP=vec3(.6,.3,1.);
+        vec3 ac=w1<.5?mix(aG,aT,w1*2.):mix(aT,aP,(w1-.5)*2.);
+        col+=ac*clamp(cy*(st*.7+w3*.5)*smoothstep(0.,.3,y),0.,1.)*.7;
+        col+=ac*cy*.15;
+      }
+      col+=vec3(.2,.3,.5)*exp(-abs(y)*4.)*.3;
+      gl_FragColor=vec4(col,1.);
+    }`
+});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(500, 64, 32), skyMat));
+
+scene.add(new THREE.AmbientLight(0x5577aa, 0.55));
+scene.add(new THREE.HemisphereLight(0x7799cc, 0x223344, 0.55));
+
+const moonLight = new THREE.DirectionalLight(0xaaccff, 0.75);
+moonLight.position.set(-80, 120, -60);
+moonLight.castShadow = true;
+moonLight.shadow.mapSize.set(2048, 2048);
+moonLight.shadow.camera.left = -100; moonLight.shadow.camera.right = 100;
+moonLight.shadow.camera.top = 100; moonLight.shadow.camera.bottom = -100;
+moonLight.shadow.camera.near = 10; moonLight.shadow.camera.far = 350;
+moonLight.shadow.bias = -0.0005;
+scene.add(moonLight);
+
+const warmFill = new THREE.PointLight(0xffaa66, 0.4, 150, 1.5);
+warmFill.position.set(0, 10, 0);
+scene.add(warmFill);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(320, 320),
+  new THREE.MeshStandardMaterial({
+    map: snowTex,
+    roughness: 0.85,
+    metalness: 0.02,
+    color: 0xffffff,
+    flatShading: false
+  })
+);
+ground.rotation.x = -Math.PI/2;
+ground.position.y = -0.02;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const houses = [];
+const colliders = [];
+const stairs = [];
+const doorZones = [];
+
+function createHouse(x, z, w, d, floors, rotY = 0, variant = 0) {
+  const g = new THREE.Group();
+  const h = floors * 3;
+  const isBrick = variant % 2 === 0;
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: (isBrick ? brickTex : concreteTex).clone(),
+    roughness: 0.9, color: isBrick ? 0xddaa88 : 0xcccccc
+  });
+  wallMat.map.wrapS = wallMat.map.wrapT = THREE.RepeatWrapping;
+  wallMat.map.repeat.set(w/4, h/3);
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+  walls.position.y = h/2; walls.castShadow = true; walls.receiveShadow = true;
+  g.add(walls);
+  colliders.push({ minX: x - w/2 - 0.5, maxX: x + w/2 + 0.5, minZ: z - d/2 - 0.5, maxZ: z + d/2 + 0.5 });
+
+  const found = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.3, 0.4, d + 0.3),
+    new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 1 })
+  );
+  found.position.y = 0.2; found.castShadow = true; found.receiveShadow = true;
+  g.add(found);
+
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.4, 0.3, d + 0.4),
+    new THREE.MeshStandardMaterial({ map: roofSnowTex, roughness: 0.9, color: 0xf0f5ff })
+  );
+  roof.position.y = h + 0.15; roof.castShadow = true; roof.receiveShadow = true;
+  g.add(roof);
+
+  const cornice = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.8, 0.2, d + 0.8),
+    new THREE.MeshStandardMaterial({ map: roofSnowTex, roughness: 0.95, color: 0xffffff })
+  );
+  cornice.position.y = h + 0.35;
+  g.add(cornice);
+
+  for (let i = 0; i < 2; i++) {
+    const ant = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.03, 0.03, 1.5, 6),
+      new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.7, roughness: 0.3 })
+    );
+    ant.position.set((i === 0 ? -w/3 : w/3), h + 1, 0);
+    g.add(ant);
+  }
+
+  const pipeMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.5, metalness: 0.6 });
+  for (let i = 0; i < 2; i++) {
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, h, 8), pipeMat);
+    pipe.position.set(i === 0 ? -w/2 + 0.2 : w/2 - 0.2, h/2, d/2 + 0.1);
+    pipe.castShadow = true;
+    g.add(pipe);
+  }
+
+  const winLitMat = new THREE.MeshStandardMaterial({
+    color: 0xffcc77, emissive: 0xffaa44, emissiveIntensity: 1.6, roughness: 0.3, metalness: 0.1
+  });
+  const winDarkMat = new THREE.MeshStandardMaterial({
+    color: 0x1a2535, emissive: 0x0a1520, emissiveIntensity: 0.3, roughness: 0.2, metalness: 0.4
+  });
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0xf0f0f0, roughness: 0.6 });
+  const nWins = Math.floor(w / 2.5);
+  for (let fl = 0; fl < floors; fl++) {
+    for (let i = 0; i < nWins; i++) {
+      const wx = -w/2 + 1.2 + i * (w - 2) / Math.max(1, nWins - 1);
+      const wy = 1.5 + fl * 3;
+      const lit = Math.random() > 0.35;
+      const win = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.3, 0.1), lit ? winLitMat : winDarkMat);
+      win.position.set(wx, wy, d/2 + 0.06); g.add(win);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.45, 0.05), frameMat);
+      frame.position.set(wx, wy, d/2 + 0.03); g.add(frame);
+      const sill = new THREE.Mesh(
+        new THREE.BoxGeometry(1.2, 0.08, 0.2),
+        new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 0.7 })
+      );
+      sill.position.set(wx, wy - 0.7, d/2 + 0.1); g.add(sill);
+    }
+  }
+
+  if (floors >= 5) {
+    for (let fl = 2; fl < floors; fl += 2) {
+      const wy = 1.5 + fl * 3;
+      for (let i = 0; i < Math.min(2, nWins); i++) {
+        const wx = -w/2 + 1.2 + i * (w - 2) / Math.max(1, nWins - 1);
+        const balcony = new THREE.Mesh(
+          new THREE.BoxGeometry(1.4, 0.1, 0.8),
+          new THREE.MeshStandardMaterial({ color: 0x666666, roughness: 0.7 })
+        );
+        balcony.position.set(wx, wy - 0.75, d/2 + 0.5);
+        balcony.castShadow = true;
+        g.add(balcony);
+        const rail = new THREE.Mesh(
+          new THREE.BoxGeometry(1.4, 0.6, 0.05),
+          new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.7 })
+        );
+        rail.position.set(wx, wy - 0.45, d/2 + 0.85);
+        g.add(rail);
+      }
+    }
+  }
+
+  const door = new THREE.Mesh(
+    new THREE.BoxGeometry(1.4, 2.4, 0.1),
+    new THREE.MeshStandardMaterial({ color: 0x6b3a20, roughness: 0.8 })
+  );
+  door.position.set(0, 1.2, d/2 + 0.06); g.add(door);
+  const canopy = new THREE.Mesh(
+    new THREE.BoxGeometry(2.2, 0.1, 1.2),
+    new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.7 })
+  );
+  canopy.position.set(0, 2.6, d/2 + 0.6);
+  canopy.castShadow = true;
+  g.add(canopy);
+  const canopySnow = new THREE.Mesh(
+    new THREE.BoxGeometry(2.3, 0.15, 1.3),
+    new THREE.MeshStandardMaterial({ map: roofSnowTex, roughness: 0.95, color: 0xffffff })
+  );
+  canopySnow.position.set(0, 2.7, d/2 + 0.6);
+  g.add(canopySnow);
+
+  const porchBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.1, 10, 8),
+    new THREE.MeshStandardMaterial({ color: 0xffeecc, emissive: 0xffcc66, emissiveIntensity: 2.5, roughness: 0.2 })
+  );
+  porchBulb.position.set(0, 2.4, d/2 + 0.8);
+  g.add(porchBulb);
+
+  const signGeo = new THREE.BoxGeometry(0.6, 0.4, 0.05);
+  const signMat = new THREE.MeshStandardMaterial({ color: 0x2244aa, roughness: 0.6 });
+  const sign = new THREE.Mesh(signGeo, signMat);
+  sign.position.set(w/2 - 1, 2.2, d/2 + 0.08);
+  g.add(sign);
+
+  const stairZone = { x: x + (Math.cos(rotY) * (w/2 + 1.5)), z: z + (Math.sin(rotY) * (w/2 + 1.5)), topY: h + 0.5, baseY: 0, house: g };
+  stairs.push(stairZone);
+  doorZones.push({ x: stairZone.x, z: stairZone.z, radius: 1.5, type: 'stairs', target: stairZone });
+
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+  scene.add(g);
+  houses.push(g);
+  return g;
+}
+
+createHouse(-28, -22, 18, 8, 9, 0, 0);
+createHouse(28, -22, 18, 8, 9, 0, 1);
+createHouse(-30, 18, 16, 8, 5, 0, 2);
+createHouse(30, 18, 16, 8, 5, 0, 3);
+createHouse(0, -42, 20, 8, 9, 0, 0);
+createHouse(-55, -5, 14, 7, 5, Math.PI/2, 1);
+createHouse(55, -5, 14, 7, 5, -Math.PI/2, 2);
+createHouse(0, 45, 18, 8, 9, Math.PI, 3);
+createHouse(-70, -40, 16, 8, 9, 0, 0);
+createHouse(70, -40, 16, 8, 9, 0, 1);
+createHouse(-70, 40, 16, 8, 5, Math.PI, 2);
+createHouse(70, 40, 16, 8, 5, Math.PI, 3);
+createHouse(-40, -60, 18, 8, 9, Math.PI/4, 0);
+createHouse(40, -60, 18, 8, 9, -Math.PI/4, 1);
+
+const cars = [];
+const carSnowData = [];
+function createCar(x, z, rot, color) {
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.65 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2, 0.7, 4.2), bodyMat);
+  body.position.y = 0.55; body.castShadow = true; g.add(body);
+  const cabinMat = new THREE.MeshStandardMaterial({ color: 0x1a2a3a, roughness: 0.15, metalness: 0.3, transparent: true, opacity: 0.75 });
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.65, 2.3), cabinMat);
+  cabin.position.y = 1.25; cabin.castShadow = true; g.add(cabin);
+  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0x888888, metalness: 0.8, roughness: 0.3 });
+  for (const [wx, wz] of [[-0.95,-1.3],[0.95,-1.3],[-0.95,1.3],[0.95,1.3]]) {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.25, 16), wheelMat);
+    wheel.rotation.z = Math.PI/2; wheel.position.set(wx, 0.35, wz); wheel.castShadow = true; g.add(wheel);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.26, 8), rimMat);
+    rim.rotation.z = Math.PI/2; rim.position.set(wx, 0.35, wz); g.add(rim);
+  }
+  const headlightMat = new THREE.MeshStandardMaterial({ color: 0xffffcc, emissive: 0xffeeaa, emissiveIntensity: 2.0, roughness: 0.2 });
+  for (const hx of [-0.7, 0.7]) {
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), headlightMat);
+    hl.position.set(hx, 0.6, 2.1); g.add(hl);
+  }
+  const tailMat = new THREE.MeshStandardMaterial({ color: 0xff2222, emissive: 0xff0000, emissiveIntensity: 1.2, roughness: 0.3 });
+  for (const tx of [-0.7, 0.7]) {
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.15, 0.05), tailMat);
+    tl.position.set(tx, 0.6, -2.1); g.add(tl);
+  }
+  const mirrorMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.4, metalness: 0.6 });
+  for (const mx of [-0.95, 0.95]) {
+    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 0.15), mirrorMat);
+    mirror.position.set(mx, 1.1, 0.8); g.add(mirror);
+  }
+  const grill = new THREE.Mesh(
+    new THREE.BoxGeometry(1.4, 0.3, 0.05),
+    new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 })
+  );
+  grill.position.set(0, 0.5, 2.12); g.add(grill);
+
+  const carSnowMat = new THREE.MeshStandardMaterial({
+    map: pileSnowTex, bumpMap: snowBump, bumpScale: 0.15,
+    roughness: 0.85, color: 0xf0f5ff
+  });
+  const snowRoof = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.2, 2.35), carSnowMat);
+  snowRoof.position.y = 1.67; snowRoof.castShadow = true; g.add(snowRoof);
+  const snowHood = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.15, 1.4), carSnowMat);
+  snowHood.position.set(0, 0.97, 1.3); snowHood.castShadow = true; g.add(snowHood);
+  const snowTrunk = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.15, 1.0), carSnowMat);
+  snowTrunk.position.set(0, 0.97, -1.5); snowTrunk.castShadow = true; g.add(snowTrunk);
+
+  g.position.set(x, 0, z); g.rotation.y = rot;
+  scene.add(g);
+  cars.push(g);
+  colliders.push({ minX: x-1.2, maxX: x+1.2, minZ: z-2.2, maxZ: z+2.2 });
+
+  return [snowRoof, snowHood, snowTrunk];
+}
+
+const carPositions = [
+  [-12, -5, 0, 0xaa2222],
+  [-12, 2, 0, 0x2244aa],
+  [12, -5, 0, 0x22aa44],
+  [12, 2, 0, 0x888888],
+  [-5, 12, Math.PI/2, 0xaa8822],
+  [5, 12, Math.PI/2, 0x2288aa],
+  [-20, -12, 0, 0x444444],
+  [20, -12, 0, 0x6622aa],
+  [-45, -25, Math.PI/4, 0x882244],
+  [45, -25, -Math.PI/4, 0x224488],
+  [-45, 25, -Math.PI/4, 0x448822],
+  [45, 25, Math.PI/4, 0x886622],
+  [-25, -50, 0, 0x664488],
+  [25, -50, 0, 0x884466],
+  [0, 25, Math.PI/2, 0x446688],
+  [-60, 10, 0, 0x886644]
+];
+carPositions.forEach(([x, z, r, c]) => {
+  const snowMeshes = createCar(x, z, r, c);
+  carSnowData.push({ meshes: snowMeshes, cleared: false, hp: 3 });
+});
+
+const stoves = [];
+const stovePositions = [[0, 0], [-30, 0], [30, 0]];
+function createStove(x, z) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 1.5, 1.2),
+    new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9, metalness: 0.3 })
+  );
+  body.position.y = 0.75; body.castShadow = true; g.add(body);
+  const pipe = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.15, 0.15, 2, 12),
+    new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.4, metalness: 0.8 })
+  );
+  pipe.position.y = 2.5; pipe.castShadow = true; g.add(pipe);
+  const fire = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.8, 0.8),
+    new THREE.MeshBasicMaterial({ color: 0xff6622, transparent: true, opacity: 0.95 })
+  );
+  fire.position.set(0, 0.6, 0.61); g.add(fire);
+  const light = new THREE.PointLight(0xff6622, 2.0, 6, 2);
+  light.position.set(0, 0.8, 0.8); g.add(light);
+  g.position.set(x, 0, z);
+  scene.add(g);
+  stoves.push({ group: g, fire, light, x, z });
+  doorZones.push({ x, z, radius: 2, type: 'stove', target: { x, z } });
+  return g;
+}
+stovePositions.forEach(([x, z]) => createStove(x, z));
+
+function createLamp(x, z) {
+  const g = new THREE.Group();
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.5, metalness: 0.7 });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 5, 8), poleMat);
+  pole.position.y = 2.5; pole.castShadow = true; g.add(pole);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.08, 0.08), poleMat);
+  arm.position.set(0.3, 5, 0); g.add(arm);
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.25, 16, 12),
+    new THREE.MeshStandardMaterial({ color: 0xffffcc, emissive: 0xffcc66, emissiveIntensity: 3.5, roughness: 0.15 })
+  );
+  head.position.set(0.7, 5, 0); g.add(head);
+  const glowMat = new THREE.SpriteMaterial({
+    map: lampGlowTex,
+    color: 0xffdd99,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: true
+  });
+  const glow = new THREE.Sprite(glowMat);
+  glow.scale.set(5, 5, 1);
+  glow.position.set(0.7, 5, 0);
+  g.add(glow);
+  g.position.set(x, 0, z);
+  scene.add(g);
+  return g;
+}
+[[-15,-10],[15,-10],[-15,10],[15,10],[0,-25],[0,25],[-45,0],[45,0],[-55,-30],[55,-30],[-55,30],[55,30],[0,-55],[0,55]].forEach(([x,z]) => createLamp(x, z));
+
+const MAX_SNOW_INSTANCES = 4000;
+
+const snowPileGeo = new THREE.SphereGeometry(1, 28, 18, 0, Math.PI * 2, 0, Math.PI / 2);
+{
+  const pos = snowPileGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const noise = (Math.sin(x * 2.5) * Math.cos(z * 2.0) + Math.sin(x * 5 + z * 4) * 0.25) * 0.06;
+    pos.setX(i, x * (1 + noise));
+    pos.setZ(i, z * (1 + noise));
+    if (y > 0) pos.setY(i, y * (1 + noise * 0.4));
+  }
+  snowPileGeo.computeVertexNormals();
+}
+
+const snowPileMat = new THREE.MeshStandardMaterial({
+  map: pileSnowTex,
+  bumpMap: snowBump,
+  bumpScale: 0.25,
+  roughness: 0.85,
+  metalness: 0.02,
+  color: 0xffffff,
+  flatShading: false
+});
+
+const snowInstanced = new THREE.InstancedMesh(snowPileGeo, snowPileMat, MAX_SNOW_INSTANCES);
+snowInstanced.count = 0;
+snowInstanced.castShadow = true;
+snowInstanced.receiveShadow = true;
+scene.add(snowInstanced);
+
+const snowTiles = [];
+const tmpObj = new THREE.Object3D();
+
+function addSnowTile(x, y, z, taskId, value = 1, isBoulder = false) {
+  const instanceId = snowTiles.length;
+  if (instanceId >= MAX_SNOW_INSTANCES) return null;
+  const scale = isBoulder ? (1.6 + Math.random() * 0.5) : (0.85 + Math.random() * 0.45);
+  const rotY = Math.random() * Math.PI * 2;
+  const data = {
+    position: new THREE.Vector3(x, y, z),
+    taskId,
+    cleared: false,
+    scale,
+    rotY,
+    instanceId,
+    value,
+    isBoulder
+  };
+  snowTiles.push(data);
+  snowInstanced.count = snowTiles.length;
+  updateInstanceMatrix(instanceId);
+  snowInstanced.instanceMatrix.needsUpdate = true;
+  return data;
+}
+
+function updateInstanceMatrix(id) {
+  const d = snowTiles[id];
+  if (d.cleared) {
+    tmpObj.position.set(0, -100, 0);
+    tmpObj.rotation.set(0, 0, 0);
+    tmpObj.scale.set(0, 0, 0);
+  } else {
+    tmpObj.position.copy(d.position);
+    tmpObj.rotation.set(0, d.rotY, 0);
+    const heightMul = d.isBoulder ? 0.85 : 0.5;
+    tmpObj.scale.set(d.scale, d.scale * heightMul, d.scale);
+  }
+  tmpObj.updateMatrix();
+  snowInstanced.setMatrixAt(id, tmpObj.matrix);
+}
+
+function isInCollider(x, z, margin = 0) {
+  for (const c of colliders) {
+    if (x >= c.minX - margin && x <= c.maxX + margin && z >= c.minZ - margin && z <= c.maxZ + margin) return true;
+  }
+  return false;
+}
+
+const tasks = [
+  { id: 'courtyard', reward: 450, tiles: [] },
+  { id: 'cars_west', reward: 420, tiles: [] },
+  { id: 'east_entry', reward: 340, tiles: [] },
+  { id: 'ne_yard', reward: 420, tiles: [] },
+  { id: 'path_south', reward: 340, tiles: [] },
+  { id: 'roof_1', reward: 400, tiles: [], roof: true },
+  { id: 'roof_2', reward: 440, tiles: [], roof: true },
+  { id: 'alley_north', reward: 380, tiles: [] },
+  { id: 'alley_east', reward: 380, tiles: [] },
+  { id: 'alley_west', reward: 380, tiles: [] },
+  { id: 'around_stove', reward: 120, tiles: [] }
+];
+
+function getTaskTitle(id) {
+  const taskTrans = t('tasks');
+  return (taskTrans && taskTrans[id]) ? taskTrans[id].title : id;
+}
+function getTaskHint(id) {
+  const taskTrans = t('tasks');
+  return (taskTrans && taskTrans[id]) ? taskTrans[id].hint : '';
+}
+
+function assignTask(x, z) {
+  if (Math.hypot(x, z) < 2.5) return 'around_stove';
+  if (Math.abs(x) < 8 && Math.abs(z) < 8) return 'courtyard';
+  if (x < -10 && x > -40 && z > -10 && z < 10) return 'cars_west';
+  if (x > 25 && z > 10) return 'east_entry';
+  if (x > 15 && z < -10) return 'ne_yard';
+  if (z > 8 && Math.abs(x) < 6) return 'path_south';
+  if (z < -30 && Math.abs(x) < 15) return 'alley_north';
+  if (x > 30 && Math.abs(z) < 20) return 'alley_east';
+  if (x < -30 && Math.abs(z) < 20) return 'alley_west';
+  return 'courtyard';
+}
+
+const GROUND_SNOW_TARGET = 2800;
+const BOULDER_TARGET = 250;
+const GRID_STEP = 0.85;
+const MAP_HALF = 115;
+
+let groundPlaced = 0;
+let boulderPlaced = 0;
+
+for (let gx = -MAP_HALF; gx <= MAP_HALF && groundPlaced < GROUND_SNOW_TARGET; gx += GRID_STEP) {
+  for (let gz = -MAP_HALF; gz <= MAP_HALF && groundPlaced < GROUND_SNOW_TARGET; gz += GRID_STEP) {
+    const jx = gx + (Math.random() - 0.5) * 0.3;
+    const jz = gz + (Math.random() - 0.5) * 0.3;
+
+    if (isInCollider(jx, jz, 1.0)) continue;
+
+    const taskId = assignTask(jx, jz);
+    const tile = addSnowTile(jx, 0, jz, taskId, 1, false);
+    if (tile) {
+      const task = tasks.find(t => t.id === taskId);
+      if (task) task.tiles.push(tile);
+      groundPlaced++;
+    }
+  }
+}
+
+let boulderAttempts = 0;
+const maxBoulderAttempts = BOULDER_TARGET * 50;
+
+while (boulderPlaced < BOULDER_TARGET && boulderAttempts < maxBoulderAttempts) {
+  boulderAttempts++;
+  const x = (Math.random() - 0.5) * 220;
+  const z = (Math.random() - 0.5) * 220;
+  
+  if (isInCollider(x, z, 2.0)) continue;
+  if (Math.hypot(x, z) < 5) continue;
+  
+  let tooClose = false;
+  for (let i = snowTiles.length - 1; i >= Math.max(0, snowTiles.length - 100); i--) {
+    const t = snowTiles[i];
+    if (t.isBoulder && Math.hypot(x - t.position.x, z - t.position.z) < 6) {
+      tooClose = true;
+      break;
+    }
+  }
+  if (tooClose) continue;
+  
+  const taskId = assignTask(x, z);
+  const value = Math.random() < 0.4 ? 3 : 2;
+  const tile = addSnowTile(x, 0, z, taskId, value, true);
+  if (tile) {
+    const task = tasks.find(t => t.id === taskId);
+    if (task) task.tiles.push(tile);
+    boulderPlaced++;
+  }
+}
+
+const aroundStovePositions = [[3.8, 2.5], [-3.8, 2.5]];
+aroundStovePositions.forEach(([x, z]) => {
+  const tile = addSnowTile(x, 0, z, 'around_stove', 1, false);
+  if (tile) tasks.find(t => t.id === 'around_stove').tiles.push(tile);
+});
+
+function placeRoofSnow(taskId, houseIdx, count) {
+  const task = tasks.find(t => t.id === taskId);
+  const h = houses[houseIdx];
+  const topY = h.children[0].geometry.parameters.height + 0.5;
+  const w = h.children[0].geometry.parameters.width;
+  const d = h.children[0].geometry.parameters.depth;
+  for (let i = 0; i < count; i++) {
+    const x = (Math.random() - 0.5) * (w - 2);
+    const z = (Math.random() - 0.5) * (d - 2);
+    const worldPos = new THREE.Vector3(x, topY + 0.15, z);
+    worldPos.applyMatrix4(h.matrixWorld);
+    const tile = addSnowTile(worldPos.x, worldPos.y, worldPos.z, taskId, 1, false);
+    if (tile) task.tiles.push(tile);
+  }
+}
+placeRoofSnow('roof_1', 0, 15);
+placeRoofSnow('roof_2', 1, 18);
+
+const totalSnow = snowTiles.length;
+$('zonesTotal').textContent = tasks.length;
+
+const taskMarkers = [];
+function createTaskMarker(task) {
+  if (task.tiles.length === 0) return;
+  let cx = 0, cz = 0, minY = Infinity, maxY = -Infinity;
+  task.tiles.forEach(t => {
+    cx += t.position.x; cz += t.position.z;
+    minY = Math.min(minY, t.position.y);
+    maxY = Math.max(maxY, t.position.y);
+  });
+  cx /= task.tiles.length; cz /= task.tiles.length;
+  let maxR = 0;
+  task.tiles.forEach(t => {
+    const d = Math.hypot(t.position.x - cx, t.position.z - cz);
+    if (d > maxR) maxR = d;
+  });
+  maxR += 1.5;
+  const ringGeo = new THREE.RingGeometry(maxR - 0.1, maxR, 48);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: 0xff3344, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = -Math.PI/2;
+  ring.position.set(cx, (minY + maxY) / 2 + 0.05, cz);
+  scene.add(ring);
+  taskMarkers.push({ ring, task, baseY: (minY + maxY) / 2 + 0.05 });
+}
+tasks.forEach(createTaskMarker);
+
+let snowCount = settings.quality;
+let snowPos = new Float32Array(snowCount * 3);
+let snowVel = [];
+function buildSnowParticles() {
+  snowVel = [];
+  for (let i = 0; i < snowCount; i++) {
+    snowPos[i*3] = (Math.random() - 0.5) * 200;
+    snowPos[i*3+1] = Math.random() * 60;
+    snowPos[i*3+2] = (Math.random() - 0.5) * 200;
+    snowVel.push({
+      vy: 1.2 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.3,
+      vz: (Math.random() - 0.5) * 0.3,
+      ph: Math.random() * Math.PI * 2
+    });
+  }
+}
+buildSnowParticles();
+const snowGeoP = new THREE.BufferGeometry();
+snowGeoP.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const snowMatP = new THREE.PointsMaterial({
+  color: 0xffffff, size: 0.18, transparent: true, opacity: 0.9, depthWrite: false, sizeAttenuation: true
+});
+const snowParticles = new THREE.Points(snowGeoP, snowMatP);
+scene.add(snowParticles);
+
+const player = {
+  x: 0, y: 1.7, z: 10,
+  vx: 0, vy: 0, vz: 0,
+  yaw: 0, pitch: 0,
+  onGround: true,
+  onStairs: null,
+  climbing: false
+};
+
+const shovelGroup = new THREE.Group();
+
+const handleMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.7 });
+const gripMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.6 });
+const bladeMat = new THREE.MeshStandardMaterial({ color: 0xff6622, roughness: 0.4, metalness: 0.2 });
+const edgeMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 0.2, metalness: 0.9 });
+
+const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.15, 12), handleMat);
+handle.position.set(0, 0, -0.5);
+handle.rotation.x = Math.PI / 2 - 0.3;
+shovelGroup.add(handle);
+
+const tBar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.25, 12), gripMat);
+tBar.position.set(0, 0, -0.1);
+tBar.rotation.z = Math.PI / 2;
+shovelGroup.add(tBar);
+
+const tGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.15, 12), gripMat);
+tGrip.position.set(0, 0, -0.1);
+shovelGroup.add(tGrip);
+
+const bladeGroup = new THREE.Group();
+bladeGroup.position.set(0, -0.1, -1.0);
+
+const bladeBase = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.4), bladeMat);
+bladeBase.position.set(0, 0, 0);
+bladeGroup.add(bladeBase);
+
+const bladeBack = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.15, 0.04), bladeMat);
+bladeBack.position.set(0, 0.07, -0.18);
+bladeGroup.add(bladeBack);
+
+for (const sx of [-0.225, 0.225]) {
+  const side = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.4), bladeMat);
+  side.position.set(sx, 0.05, 0);
+  bladeGroup.add(side);
+}
+
+const ribMat = new THREE.MeshStandardMaterial({ color: 0xcc4411, roughness: 0.5 });
+for (let i = 0; i < 3; i++) {
+  const rib = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.02, 0.02), ribMat);
+  rib.position.set(0, 0.03, -0.12 + i * 0.12);
+  bladeGroup.add(rib);
+}
+
+const edge = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.02, 0.04), edgeMat);
+edge.position.set(0, -0.02, 0.2);
+bladeGroup.add(edge);
+
+shovelGroup.add(bladeGroup);
+
+shovelGroup.position.set(0.4, -0.45, -0.3);
+shovelGroup.rotation.set(-0.2, -0.15, 0.05);
+
+const shovelBasePos = shovelGroup.position.clone();
+const shovelBaseRot = new THREE.Euler().copy(shovelGroup.rotation);
+
+camera.add(shovelGroup);
+scene.add(camera);
+
+shovelGroup.visible = false;
+
+const state = {
+  mode: 'menu',
+  cash: 0,
+  totalEarned: 0,
+  snowHeld: 0,
+  warmth: 100,
+  hp: 100,
+  stamina: 100,
+  maxStamina: 100,
+  elapsedSec: 0,
+  upgrades: { shovel: 0, shovelWidth: 0, backpack: 0, jacket: 0, boots: 0 },
+  tasksCompleted: new Set(),
+  shovelSwing: 0,
+  shovelCooldown: 0,
+  lastSave: 0,
+  muted: false
+};
+
+const UPGRADES = [
+  { id: 'shovel', baseCost: 50, step: 80, max: 5, effect: l => `+${1+Math.floor(l/2)}` },
+  { id: 'shovelWidth', baseCost: 70, step: 100, max: 5, effect: l => `${(3.5+l*0.6).toFixed(1)}m` },
+  { id: 'backpack', baseCost: 60, step: 70, max: 6, effect: l => `${10 + l*5}` },
+  { id: 'jacket', baseCost: 80, step: 90, max: 6, effect: l => `-${Math.round((1-Math.pow(0.8,l))*100)}%` },
+  { id: 'boots', baseCost: 75, step: 105, max: 6, effect: l => `+${l*12}%` }
+];
+
+function upgradePrice(u) { const def = UPGRADES.find(x => x.id === u); return def.baseCost + state.upgrades[u] * def.step; }
+function backpackCap() { return 10 + state.upgrades.backpack * 5; }
+function shovelRadius() { return 3.5 + state.upgrades.shovelWidth * 0.6; }
+function shovelPower() { return 1 + Math.floor(state.upgrades.shovel / 2); }
+function walkSpeed() { return 4.5 * (1 + state.upgrades.boots * 0.12); }
+function coolRate() { return 2.5 * Math.pow(0.8, state.upgrades.jacket); }
+
+const keys = {};
+let pointerLocked = false;
+let mouseDown = false;
+
+window.addEventListener('keydown', e => {
+  keys[e.code] = true;
+
+  if (e.code === 'Escape') {
+    e.preventDefault();
+    handleEscape();
+    return;
+  }
+
+  if (state.mode === 'playing') {
+    if (e.code === 'KeyU') toggleShop();
+    if (e.code === 'KeyP') togglePause();
+    if (e.code === 'KeyM') toggleMute();
+    if (e.code === 'KeyE') interact();
+  } else if (state.mode === 'shop' && e.code === 'KeyU') toggleShop();
+  else if (state.mode === 'paused' && (e.code === 'KeyP' || e.code === 'Escape')) togglePause();
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
+window.addEventListener('mousedown', e => { if (e.button === 0) mouseDown = true; });
+window.addEventListener('mouseup', e => { if (e.button === 0) mouseDown = false; });
+window.addEventListener('mousemove', e => {
+  if (pointerLocked && state.mode === 'playing') {
+    player.yaw -= e.movementX * 0.0022 * settings.sensitivity;
+    player.pitch -= e.movementY * 0.0022 * settings.sensitivity;
+    player.pitch = Math.max(-1.4, Math.min(1.4, player.pitch));
+  }
+});
+renderer.domElement.addEventListener('click', () => {
+  if (state.mode === 'playing' && !pointerLocked) {
+    renderer.domElement.requestPointerLock();
+  }
+});
+document.addEventListener('pointerlockchange', () => {
+  pointerLocked = document.pointerLockElement === renderer.domElement;
+});
+
+function updateHUD() {
+  $('cashVal').textContent = '$' + Math.round(state.cash);
+  $('snowVal').textContent = `${Math.round(state.snowHeld)} / ${backpackCap()}`;
+  $('warmthVal').textContent = Math.round(state.warmth);
+  $('warmthFill').style.height = state.warmth + '%';
+  $('hpVal').textContent = Math.round(state.hp);
+  $('hpFill').style.height = state.hp + '%';
+  $('staminaVal').textContent = Math.round(state.stamina);
+  $('staminaFill').style.height = state.stamina + '%';
+  $('cityPct').textContent = Math.round(getCityProgress()) + '%';
+  $('zonesDone').textContent = state.tasksCompleted.size;
+  $('zonesTotal').textContent = tasks.length;
+  $('frost').style.opacity = Math.max(0, 1 - state.warmth / 50) * 0.8;
+  updateTaskBanner();
+  updatePrompt();
+}
+
+function updateTaskBanner() {
+  const active = findActiveTask();
+  const banner = $('taskBanner');
+  if (active) {
+    banner.classList.remove('hidden');
+    $('taskTitle').textContent = '🎯 ' + getTaskTitle(active.id);
+    $('taskHint').textContent = getTaskHint(active.id);
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
+function findActiveTask() {
+  let best = null, bestD = Infinity;
+  for (const task of tasks) {
+    if (state.tasksCompleted.has(task.id)) continue;
+    if (task.tiles.length === 0) continue;
+    let cx = 0, cz = 0;
+    task.tiles.forEach(tile => { cx += tile.position.x; cz += tile.position.z; });
+    cx /= task.tiles.length; cz /= task.tiles.length;
+    const d = Math.hypot(player.x - cx, player.z - cz);
+    if (d < bestD) { bestD = d; best = task; }
+  }
+  return best;
+}
+
+function updatePrompt() {
+  const p = $('prompt');
+  const near = findNearbyInteract();
+  if (near) {
+    p.classList.remove('hidden');
+    $('promptKey').textContent = 'E';
+    $('promptText').textContent = near.text;
+  } else {
+    p.classList.add('hidden');
+  }
+}
+
+function findNearbyInteract() {
+  for (const s of stoves) {
+    const d = Math.hypot(player.x - s.x, player.z - s.z);
+    if (d < 2.2) {
+      if (state.snowHeld > 0) return { type: 'stove', target: s, text: tf('prompts.dump', Math.round(state.snowHeld), Math.round(state.snowHeld * 3)) };
+      else return { type: 'stove_warm', target: s, text: t('prompts.warm') };
+    }
+  }
+  for (const s of stairs) {
+    const d = Math.hypot(player.x - s.x, player.z - s.z);
+    if (d < 1.8) {
+      if (player.onStairs === s) return { type: 'stairs_down', target: s, text: t('prompts.down') };
+      else return { type: 'stairs_up', target: s, text: t('prompts.up') };
+    }
+  }
+  return null;
+}
+
+function interact() {
+  const near = findNearbyInteract();
+  if (!near) return;
+  if (near.type === 'stove') {
+    const earned = Math.round(state.snowHeld * 3);
+    state.cash += earned;
+    state.totalEarned += earned;
+    toast(tf('toasts.snowDumped', earned));
+    state.snowHeld = 0;
+    state.warmth = Math.min(100, state.warmth + 30);
+  } else if (near.type === 'stove_warm') {
+    state.warmth = Math.min(100, state.warmth + 30);
+    toast(t('toasts.warmed'));
+  } else if (near.type === 'stairs_up') {
+    player.onStairs = near.target;
+    player.y = near.target.topY;
+    player.vy = 0;
+    toast(t('toasts.roof'));
+  } else if (near.type === 'stairs_down') {
+    player.onStairs = null;
+    player.y = 1.7;
+    player.vy = 0;
+    toast(t('toasts.down'));
+  }
+}
+
+function toggleShop() {
+  if (state.mode === 'shop') {
+    state.mode = 'playing';
+    $('shop').classList.add('hidden');
+    renderer.domElement.requestPointerLock();
+  } else if (state.mode === 'playing') {
+    state.mode = 'shop';
+    $('shop').classList.remove('hidden');
+    document.exitPointerLock();
+    renderShop();
+  }
+}
+
+function renderShop() {
+  const grid = $('shopGrid');
+  grid.innerHTML = '';
+  const upgTrans = t('upgrades');
+  for (const u of UPGRADES) {
+    const lvl = state.upgrades[u.id];
+    const maxed = lvl >= u.max;
+    const price = upgradePrice(u.id);
+    const canAfford = state.cash >= price;
+    const trans = upgTrans[u.id] || { name: u.id, desc: '' };
+    const div = document.createElement('div');
+    div.className = 'shop-item';
+    div.innerHTML = `
+      <div class="shop-item-top">
+        <div class="shop-item-name">${trans.name}</div>
+        <div class="shop-item-lvl">${lvl}/${u.max}</div>
+      </div>
+      <div class="shop-item-desc">${trans.desc}</div>
+      <div class="shop-item-eff">→ ${u.effect(lvl + 1)}</div>
+      <button class="shop-buy" ${maxed || !canAfford ? 'disabled' : ''} data-id="${u.id}">
+        ${maxed ? t('max') : `${t('buy')} · $${price}`}
+      </button>
+    `;
+    grid.appendChild(div);
+  }
+  grid.querySelectorAll('.shop-buy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const price = upgradePrice(id);
+      if (state.cash >= price && state.upgrades[id] < UPGRADES.find(u => u.id === id).max) {
+        state.cash -= price;
+        state.upgrades[id]++;
+        toast(t('toasts.upgrade'));
+        renderShop();
+        updateHUD();
+      }
+    });
+  });
+}
+
+$('btnShop').addEventListener('click', toggleShop);
+$('shopClose').addEventListener('click', toggleShop);
+
+function togglePause() {
+  if (state.mode === 'playing') {
+    state.mode = 'paused';
+    document.exitPointerLock();
+    $('pause').classList.remove('hidden');
+  } else if (state.mode === 'paused') {
+    resumeGame();
+  }
+}
+
+function resumeGame() {
+  state.mode = 'playing';
+  $('pause').classList.add('hidden');
+  $('settings').classList.add('hidden');
+  renderer.domElement.requestPointerLock();
+}
+
+function handleEscape() {
+  if (state.mode === 'playing') {
+    togglePause();
+  } else if (state.mode === 'paused') {
+    if (!$('settings').classList.contains('hidden')) {
+      $('settings').classList.add('hidden');
+    } else {
+      resumeGame();
+    }
+  } else if (state.mode === 'shop') {
+    toggleShop();
+  }
+}
+
+$('btnPause').addEventListener('click', () => {
+  if (state.mode === 'playing') togglePause();
+});
+$('btnResume').addEventListener('click', resumeGame);
+$('btnSettings').addEventListener('click', () => {
+  $('settings').classList.remove('hidden');
+  syncSettingsUI();
+});
+$('btnNewGame').addEventListener('click', () => {
+  if (!confirm(t('confirmNewGame'))) return;
+  clearSave();
+  location.reload();
+});
+$('btnToMenu').addEventListener('click', () => {
+  saveState();
+  location.reload();
+});
+$('btnSettingsBack').addEventListener('click', () => {
+  $('settings').classList.add('hidden');
+});
+
+function syncSettingsUI() {
+  $('setSens').value = settings.sensitivity;
+  $('setSensVal').textContent = settings.sensitivity.toFixed(1);
+  $('setVol').value = settings.volume;
+  $('setVolVal').textContent = settings.volume + '%';
+  $('setSfx').value = settings.sfx;
+  $('setSfxVal').textContent = settings.sfx + '%';
+  $('setFog').value = settings.fog;
+  updateFogLabel();
+  $('setQuality').value = settings.quality;
+  updateQualityLabel();
+}
+
+function updateFogLabel() {
+  const v = parseFloat($('setFog').value);
+  const labels = t('fogLabels');
+  let idx = 2;
+  if (v < 0.008) idx = 0;
+  else if (v < 0.012) idx = 1;
+  else if (v < 0.018) idx = 2;
+  else if (v < 0.022) idx = 3;
+  else idx = 4;
+  $('setFogVal').textContent = Array.isArray(labels) ? labels[idx] : v.toFixed(3);
+}
+
+function updateQualityLabel() {
+  const v = parseInt($('setQuality').value);
+  const labels = t('qualityLabels');
+  let idx = 2;
+  if (v < 2000) idx = 0;
+  else if (v < 3000) idx = 1;
+  else if (v < 4000) idx = 2;
+  else idx = 3;
+  $('setQualityVal').textContent = Array.isArray(labels) ? labels[idx] : v;
+}
+
+$('setSens').addEventListener('input', e => {
+  settings.sensitivity = parseFloat(e.target.value);
+  $('setSensVal').textContent = settings.sensitivity.toFixed(1);
+  saveSettings(settings);
+});
+$('setVol').addEventListener('input', e => {
+  settings.volume = parseInt(e.target.value);
+  $('setVolVal').textContent = settings.volume + '%';
+  saveSettings(settings);
+});
+$('setSfx').addEventListener('input', e => {
+  settings.sfx = parseInt(e.target.value);
+  $('setSfxVal').textContent = settings.sfx + '%';
+  saveSettings(settings);
+});
+$('setFog').addEventListener('input', e => {
+  settings.fog = parseFloat(e.target.value);
+  scene.fog.density = settings.fog;
+  updateFogLabel();
+  saveSettings(settings);
+});
+$('setQuality').addEventListener('input', e => {
+  settings.quality = parseInt(e.target.value);
+  updateQualityLabel();
+  saveSettings(settings);
+});
+
+// Переключение языка в настройках
+$('settingsLangSelect').addEventListener('change', e => {
+  saveLang(e.target.value);
+});
+
+function toggleMute() {
+  state.muted = !state.muted;
+  $('btnMute').textContent = state.muted ? '🔇' : '🔊';
+}
+$('btnMute').addEventListener('click', toggleMute);
+
+function checkCollision(nx, nz) {
+  const r = 0.4;
+  for (const c of colliders) {
+    if (nx + r > c.minX && nx - r < c.maxX && nz + r > c.minZ && nz - r < c.maxZ) return true;
+  }
+  return false;
+}
+
+const STAMINA_MAX = 100;
+const STAMINA_DRAIN_RUN = 18;
+const STAMINA_DRAIN_JUMP = 25;
+const STAMINA_REGEN = 14;
+
+function updatePlayer(dt) {
+  if (state.mode !== 'playing') return;
+  
+  const wantsSprint = (keys['ShiftLeft'] || keys['ShiftRight']) && state.stamina > 0;
+  const isMoving = keys['KeyW'] || keys['KeyS'] || keys['KeyD'] || keys['KeyA'];
+  const isSprinting = wantsSprint && isMoving;
+  
+  if (isSprinting) {
+    state.stamina = Math.max(0, state.stamina - STAMINA_DRAIN_RUN * dt);
+  } else {
+    state.stamina = Math.min(STAMINA_MAX, state.stamina + STAMINA_REGEN * dt);
+  }
+  
+  const speedMul = isSprinting ? 1.7 : 1;
+  const speed = walkSpeed() * speedMul;
+  
+  const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+  const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+  const move = new THREE.Vector3();
+  if (keys['KeyW']) move.add(forward);
+  if (keys['KeyS']) move.sub(forward);
+  if (keys['KeyD']) move.add(right);
+  if (keys['KeyA']) move.sub(right);
+  if (move.lengthSq() > 0) {
+    move.normalize().multiplyScalar(speed * dt);
+    const nx = player.x + move.x;
+    const nz = player.z + move.z;
+    if (!checkCollision(nx, player.z)) player.x = nx;
+    if (!checkCollision(player.x, nz)) player.z = nz;
+    player.x = Math.max(-140, Math.min(140, player.x));
+    player.z = Math.max(-140, Math.min(140, player.z));
+  }
+
+  if (!player.onStairs) {
+    if (keys['Space'] && player.onGround) {
+      if (state.stamina >= STAMINA_DRAIN_JUMP) {
+        player.vy = 7;
+        player.onGround = false;
+        state.stamina -= STAMINA_DRAIN_JUMP;
+      } else {
+        if (!state._jumpWarnShown) {
+          toast(t('toasts.noJump'));
+          state._jumpWarnShown = true;
+          setTimeout(() => { state._jumpWarnShown = false; }, 2000);
+        }
+      }
+    }
+    player.vy -= 18 * dt;
+    player.y += player.vy * dt;
+    if (player.y <= 1.7) { player.y = 1.7; player.vy = 0; player.onGround = true; }
+  }
+
+  camera.position.set(player.x, player.y, player.z);
+  camera.rotation.order = 'YXZ';
+  camera.rotation.y = player.yaw;
+  camera.rotation.x = player.pitch;
+  camera.rotation.z = 0;
+
+  shovelGroup.visible = (state.mode === 'playing' || state.mode === 'shop' || state.mode === 'paused');
+
+  if (mouseDown && state.shovelCooldown <= 0) {
+    state.shovelSwing = 1;
+    state.shovelCooldown = 0.28;
+    swingShovel();
+  }
+  if (state.shovelSwing > 0) {
+    state.shovelSwing = Math.max(0, state.shovelSwing - dt * 4.5);
+    const tt = 1 - state.shovelSwing;
+    const swing = Math.sin(tt * Math.PI);
+    shovelGroup.position.x = shovelBasePos.x + swing * 0.1;
+    shovelGroup.position.y = shovelBasePos.y - swing * 0.15;
+    shovelGroup.position.z = shovelBasePos.z - swing * 0.4;
+    shovelGroup.rotation.x = shovelBaseRot.x - swing * 0.6;
+    shovelGroup.rotation.y = shovelBaseRot.y;
+    shovelGroup.rotation.z = shovelBaseRot.z;
+  } else {
+    const tt = performance.now() / 1000;
+    shovelGroup.position.copy(shovelBasePos);
+    shovelGroup.rotation.set(
+      shovelBaseRot.x + Math.sin(tt * 1.5) * 0.02,
+      shovelBaseRot.y,
+      shovelBaseRot.z
+    );
+  }
+  state.shovelCooldown = Math.max(0, state.shovelCooldown - dt);
+
+  let nearStove = false;
+  for (const s of stoves) {
+    if (Math.hypot(player.x - s.x, player.z - s.z) < 3) { nearStove = true; break; }
+  }
+  if (nearStove) {
+    state.warmth = Math.min(100, state.warmth + 15 * dt);
+  } else {
+    state.warmth = Math.max(0, state.warmth - coolRate() * dt);
+  }
+  if (state.warmth <= 0) {
+    state.hp = Math.max(0, state.hp - 8 * dt);
+    if (state.hp <= 0) {
+      toast(t('toasts.frozen'));
+      clearSave();
+      setTimeout(() => {
+        location.reload();
+      }, 2200);
+      state.mode = 'paused';
+      return;
+    }
+  }
+
+  state.elapsedSec += dt;
+}
+
+const raycaster = new THREE.Raycaster();
+const screenCenter = new THREE.Vector2(0, 0);
+
+function swingShovel() {
+  const radius = shovelRadius();
+  const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+  const hitPos = new THREE.Vector3(
+    player.x + forward.x * 2.5,
+    player.y - 0.5,
+    player.z + forward.z * 2.5
+  );
+
+  raycaster.setFromCamera(screenCenter, camera);
+  raycaster.far = 5.0;
+  const rayHits = raycaster.intersectObject(snowInstanced);
+  let rayHitData = null;
+  for (const hit of rayHits) {
+    const id = hit.instanceId;
+    if (snowTiles[id] && !snowTiles[id].cleared) {
+      rayHitData = snowTiles[id];
+      break;
+    }
+  }
+
+  let clearedThisSwing = 0;
+  let snowAddedThisSwing = 0;
+  let backpackFull = false;
+  
+  for (let i = 0; i < snowTiles.length; i++) {
+    const d = snowTiles[i];
+    if (d.cleared) continue;
+    const dist = hitPos.distanceTo(d.position);
+    if (dist < radius) {
+      const spaceLeft = backpackCap() - state.snowHeld;
+      if (spaceLeft <= 0) {
+        backpackFull = true;
+        break;
+      }
+      
+      const take = Math.min(d.value, spaceLeft);
+      
+      d.cleared = true;
+      updateInstanceMatrix(d.instanceId);
+      state.snowHeld += take;
+      snowAddedThisSwing += take;
+      clearedThisSwing++;
+
+      if (d.taskId) {
+        const task = tasks.find(t => t.id === d.taskId);
+        if (task && !state.tasksCompleted.has(task.id)) {
+          const remaining = task.tiles.filter(t => !t.cleared).length;
+          if (remaining === 0) {
+            state.tasksCompleted.add(task.id);
+            state.cash += task.reward;
+            state.totalEarned += task.reward;
+            toast(tf('toasts.zoneCleared', getTaskTitle(task.id), task.reward));
+            const m = taskMarkers.find(m => m.task === task);
+            if (m) { scene.remove(m.ring); m.ring.geometry.dispose(); m.ring.material.dispose(); }
+            if (state.tasksCompleted.size === tasks.length) {
+              setTimeout(showVictory, 1500);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (rayHitData && !rayHitData.cleared && state.snowHeld < backpackCap()) {
+    const spaceLeft = backpackCap() - state.snowHeld;
+    const take = Math.min(rayHitData.value, spaceLeft);
+    
+    rayHitData.cleared = true;
+    updateInstanceMatrix(rayHitData.instanceId);
+    state.snowHeld += take;
+    snowAddedThisSwing += take;
+    clearedThisSwing++;
+
+    if (rayHitData.taskId) {
+      const task = tasks.find(t => t.id === rayHitData.taskId);
+      if (task && !state.tasksCompleted.has(task.id)) {
+        const remaining = task.tiles.filter(t => !t.cleared).length;
+        if (remaining === 0) {
+          state.tasksCompleted.add(task.id);
+          state.cash += task.reward;
+          state.totalEarned += task.reward;
+          toast(tf('toasts.zoneCleared', getTaskTitle(task.id), task.reward));
+          const m = taskMarkers.find(m => m.task === task);
+          if (m) { scene.remove(m.ring); m.ring.geometry.dispose(); m.ring.material.dispose(); }
+          if (state.tasksCompleted.size === tasks.length) {
+            setTimeout(showVictory, 1500);
+          }
+        }
+      }
+    }
+  }
+
+  if (clearedThisSwing > 1) {
+    toast(tf('toasts.multi', clearedThisSwing, snowAddedThisSwing));
+  } else if (clearedThisSwing === 1 && snowAddedThisSwing > 1) {
+    toast(tf('toasts.boulder', snowAddedThisSwing));
+  }
+  
+  if (backpackFull) {
+    toast(t('toasts.backpackFull'));
+  }
+
+  snowInstanced.instanceMatrix.needsUpdate = true;
+
+  for (const car of carSnowData) {
+    if (car.cleared) continue;
+    for (const mesh of car.meshes) {
+      const worldPos = new THREE.Vector3();
+      mesh.getWorldPosition(worldPos);
+      const d = hitPos.distanceTo(worldPos);
+      if (d < radius && state.snowHeld < backpackCap()) {
+        car.hp -= 1;
+        const hpRatio = Math.max(0, car.hp / 3);
+        mesh.scale.y = Math.max(0.05, hpRatio);
+        state.snowHeld = Math.min(backpackCap(), state.snowHeld + 1);
+        if (car.hp <= 0) {
+          car.cleared = true;
+          car.meshes.forEach(m => { m.visible = false; });
+          state.cash += 15;
+          state.totalEarned += 15;
+          toast(t('toasts.car'));
+        }
+        break;
+      }
+    }
+  }
+}
+
+function getCityProgress() {
+  const cleared = snowTiles.filter(t => t.cleared).length;
+  return (cleared / totalSnow) * 100;
+}
+
+function showVictory() {
+  state.mode = 'victory';
+  document.exitPointerLock();
+  $('hud').classList.add('hidden');
+  $('victory').classList.remove('hidden');
+  $('vTime').textContent = fmtTime(state.elapsedSec);
+  $('vEarned').textContent = '$' + Math.round(state.totalEarned);
+  $('vZones').textContent = state.tasksCompleted.size + '/' + tasks.length;
+  $('vSnow').textContent = snowTiles.filter(t => t.cleared).length;
+  saveBest(getCityProgress());
+  clearSave();
+}
+
+$('btnRestart').addEventListener('click', () => { location.reload(); });
+
+function saveState() {
+  const data = {
+    cash: state.cash, totalEarned: state.totalEarned, snowHeld: state.snowHeld,
+    warmth: state.warmth, hp: state.hp, stamina: state.stamina, elapsedSec: state.elapsedSec,
+    upgrades: state.upgrades,
+    tasksCompleted: Array.from(state.tasksCompleted),
+    clearedTiles: snowTiles.map(t => t.cleared),
+    clearedCars: carSnowData.map(c => c.cleared),
+    px: player.x, py: player.y, pz: player.z, yaw: player.yaw, pitch: player.pitch
+  };
+  saveGame(data);
+}
+
+function loadState() {
+  const data = loadGame();
+  if (!data) return false;
+  state.cash = data.cash || 0;
+  state.totalEarned = data.totalEarned || 0;
+  state.snowHeld = data.snowHeld || 0;
+  state.warmth = data.warmth || 100;
+  state.hp = data.hp || 100;
+  state.stamina = data.stamina ?? 100;
+  state.elapsedSec = data.elapsedSec || 0;
+  state.upgrades = data.upgrades || { shovel: 0, shovelWidth: 0, backpack: 0, jacket: 0, boots: 0 };
+  state.tasksCompleted = new Set(data.tasksCompleted || []);
+  if (data.clearedTiles) {
+    data.clearedTiles.forEach((c, i) => {
+      if (c && snowTiles[i]) {
+        snowTiles[i].cleared = true;
+        updateInstanceMatrix(i);
+      }
+    });
+    snowInstanced.instanceMatrix.needsUpdate = true;
+  }
+  if (data.clearedCars) {
+    data.clearedCars.forEach((c, i) => {
+      if (c && carSnowData[i]) {
+        carSnowData[i].cleared = true;
+        carSnowData[i].meshes.forEach(m => m.visible = false);
+      }
+    });
+  }
+  player.x = data.px ?? 0; player.y = data.py ?? 1.7; player.z = data.pz ?? 10;
+  player.yaw = data.yaw ?? 0; player.pitch = data.pitch ?? 0;
+  for (const id of state.tasksCompleted) {
+    const task = tasks.find(t => t.id === id);
+    const m = taskMarkers.find(m => m.task === task);
+    if (m) { scene.remove(m.ring); m.ring.geometry.dispose(); m.ring.material.dispose(); }
+  }
+  return true;
+}
+
+function startGame(isContinue) {
+  if (isContinue && !loadGame()) { toast(t('noSave')); return; }
+
+  $('menu').classList.add('hidden');
+  $('loading').classList.remove('hidden');
+  const fill = $('loadFill');
+  const sub = $('loadSub');
+  const title = $('loadTitle');
+  let progress = 0;
+  let msgIdx = 0;
+
+  const loadMessages = t('loading');
+
+  const loadInterval = setInterval(() => {
+    progress += 4 + Math.random() * 6;
+    if (progress > 100) progress = 100;
+    fill.style.width = progress + '%';
+
+    const newIdx = Math.min(loadMessages.length - 1, Math.floor(progress / 22));
+    if (newIdx !== msgIdx) {
+      msgIdx = newIdx;
+      sub.style.opacity = '0';
+      setTimeout(() => {
+        sub.textContent = loadMessages[msgIdx];
+        sub.style.opacity = '1';
+      }, 150);
+    }
+
+    if (progress >= 100) {
+      clearInterval(loadInterval);
+      title.textContent = t('loadTitle');
+      setTimeout(() => {
+        $('loading').classList.add('fade-out');
+        setTimeout(() => {
+          $('loading').classList.add('hidden');
+          $('loading').classList.remove('fade-out');
+          if (isContinue) loadState();
+          else clearSave();
+          state.mode = 'playing';
+          $('hud').classList.remove('hidden');
+          shovelGroup.visible = true;
+          renderer.domElement.requestPointerLock();
+          updateHUD();
+        }, 600);
+      }, 500);
+    }
+  }, 120);
+}
+
+$('btnStart').addEventListener('click', () => startGame(false));
+$('btnContinue').addEventListener('click', () => startGame(true));
+
+// Дропдаун языков — открытие/закрытие
+$('langBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('langDropdown').classList.toggle('open');
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.lang-switcher')) {
+    $('langDropdown').classList.remove('open');
+  }
+});
+
+// ============ ИНИЦИАЛИЗАЦИЯ ЯЗЫКА ============
+buildLangDropdown();
+buildSettingsLangSelect();
+applyLanguage();
+
+const clock = new THREE.Clock();
+let lastSaveTime = 0;
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const tt = clock.getElapsedTime();
+
+  skyMat.uniforms.uTime.value = tt;
+
+  if (state.mode === 'menu') {
+    const orbitT = tt * 0.12;
+    camera.position.set(
+      Math.sin(orbitT) * 28,
+      9 + Math.sin(tt * 0.35) * 1.2,
+      Math.cos(orbitT) * 28
+    );
+    camera.lookAt(0, 3, -5);
+    camera.rotation.z = 0;
+    shovelGroup.visible = false;
+  }
+
+  if (state.mode === 'playing' || state.mode === 'paused') {
+    if (state.mode === 'playing') {
+      updatePlayer(dt);
+      updateHUD();
+    }
+
+    const sp = snowGeoP.attributes.position;
+    for (let i = 0; i < snowCount; i++) {
+      const v = snowVel[i];
+      let x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
+      y -= v.vy * dt;
+      x += (v.vx + Math.sin(tt + v.ph) * 0.2) * dt;
+      z += (v.vz + Math.cos(tt + v.ph) * 0.2) * dt;
+      if (y < 0) {
+        y = 50 + Math.random() * 10;
+        x = player.x + (Math.random() - 0.5) * 200;
+        z = player.z + (Math.random() - 0.5) * 200;
+      }
+      sp.setXYZ(i, x, y, z);
+    }
+    sp.needsUpdate = true;
+
+    for (const m of taskMarkers) {
+      m.ring.material.opacity = 0.4 + Math.sin(tt * 3) * 0.2;
+      m.ring.position.y = m.baseY + Math.sin(tt * 2) * 0.1;
+    }
+
+    for (const s of stoves) {
+      s.light.intensity = 2 + Math.sin(tt * 12) * 0.5 + Math.sin(tt * 7) * 0.3;
+      s.fire.material.color.setHSL(0.07 + Math.sin(tt * 10) * 0.02, 1, 0.5 + Math.sin(tt * 15) * 0.1);
+    }
+
+    if (state.mode === 'playing' && tt - lastSaveTime > 10) {
+      saveState();
+      lastSaveTime = tt;
+    }
+  }
+
+  renderer.render(scene, camera);
+}
+
+animate();</script></body></html>
